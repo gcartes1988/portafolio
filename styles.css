@@ -2,7 +2,7 @@
    COLORES Y TIPOGRAFÍA — cambia aquí la identidad completa
    ========================================================= */
 :root {
-  --accent: #3434FF;        /* azul eléctrico: tu color de marca */
+  --accent: #B93A25;        /* salmón profundo para el modo claro (4,8:1 sobre el fondo) */
   --accent-ink: #FFFFFF;    /* texto sobre el acento */
   --bg: #ECECE8;
   --bg-2: #E1E1DC;
@@ -20,6 +20,8 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
 [data-theme="dark"] {
+  --accent: #FF8A70;        /* salmón: tu color de marca (8,1:1 sobre el fondo) */
+  --accent-ink: #111111;
   --bg: #121212;
   --bg-2: #1B1B1B;
   --ink: #EDEDE8;

@@ -299,10 +299,10 @@ const PROYECTOS = [
   {
     titulo: "Planes de Desarrollo Comunal",
     categoria: "Editorial",
-    tipo: "Serie · 2 PLADECO",
-    cliente: "Municipalidades de Coronel y Penco",
-    formato: "188 págs. en total",
-    anio: "2020–2022",
+    tipo: "Serie · 3 PLADECO",
+    cliente: "Municipalidades de Coronel, Penco y Los Ángeles",
+    formato: "270 págs. en total",
+    anio: "2019–2022",
     destacado: false,
     rol: "Freelance. Diseño y diagramación.",
     ediciones: [
@@ -331,6 +331,19 @@ const PROYECTOS = [
         color: "#E6E2DA",
         descripcion:
           "Plan de Desarrollo Comunal 2020–2027. Cada eje estratégico tiene su propio color, con mapas de iniciativas, gráficos de diagnóstico y fotografía de la comunidad.",
+      },
+      {
+        titulo: "PLADECO Los Ángeles",
+        etiqueta: "Los Ángeles",
+        tipo: "Plan comunal",
+        cliente: "Municipalidad de Los Ángeles · Universidad del Bío-Bío",
+        formato: "82 págs. · horizontal",
+        anio: 2019,
+        imagen: "img/pladeco-los-angeles/portada.jpg",
+        galeria: g("pladeco-los-angeles", 5),
+        color: "#FF8300",
+        descripcion:
+          "Plan de Desarrollo Comunal 2019–2024, elaborado por la Universidad del Bío-Bío para la Municipalidad de Los Ángeles. Diagramado sobre la identidad municipal (azul Pantone 300, naranja Pantone 151 y Open Sans): fotografía aérea de la comuna, mapas y gráficos de caracterización, un diagrama del sistema de desarrollo comunal, matrices de planificación con un color por lineamiento y mapas de iniciativas para cada delegación territorial.",
       },
     ],
   },
