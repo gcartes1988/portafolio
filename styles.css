@@ -322,6 +322,7 @@ figcaption .col { display: none; color: var(--accent); }
 .modal { position: fixed; inset: 0; z-index: 150; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .4s; }
 .modal.open { opacity: 1; pointer-events: auto; }
 .sheet {
+  --pad: clamp(1rem, 3.2vw, 3rem); /* la ficha tiene su propio margen: no hereda el límite de 1440 px */
   position: absolute; inset: 0 0 0 auto; width: min(960px, 100%); overflow-y: auto;
   background: var(--bg); color: var(--ink); padding: 1.25rem var(--pad) 3rem;
   transform: translateX(100%); transition: transform .7s var(--ease);
