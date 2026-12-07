@@ -229,8 +229,10 @@ const PROYECTOS = [
     galeria: g("minvu-60", 4),
     color: "#1F3C9C",
     descripcion:
-      "«Viviendo la ciudad, transformando el futuro urbano». Libro conmemorativo de los 60 años del Ministerio de Vivienda y Urbanismo en el Biobío. Diseño y diagramación: portadillas numeradas por capítulo, retratos de entrevistados, citas destacadas, fotografía urbana a página completa y cartografía.",
-    rol: "Proyecto institucional, desde el área de comunicaciones de la Seremi. Diseño y diagramación.",
+      "«Viviendo la ciudad, transformando el futuro urbano». Libro que registra los seminarios y conversatorios que la Seremi MINVU Biobío realizó junto a universidades en el marco de los 60 años del Ministerio de Vivienda y Urbanismo.",
+    problema: "Los seminarios y conversatorios de los 60 años del Ministerio debían quedar respaldados más allá de cada jornada, como archivo histórico del proceso.",
+    solucion: "Un libro que ordena el ciclo por capítulos, con portadillas numeradas, retratos de entrevistados, citas destacadas, fotografía urbana a página completa y cartografía.",
+    rol: "Proyecto institucional, desde el área de comunicaciones de la Seremi. Diseño, diagramación y gran parte de la fotografía.",
   },
   {
     titulo: "Chaos in the Sun 2025",
