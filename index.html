@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gustavo Cartes Escobar — Diseñador gráfico y desarrollador web</title>
-  <meta name="claude:search" content="Portafolio personal de un diseñador gráfico y desarrollador web: proyectos de diseño editorial, sitios web, dashboards y automatización. Se navega por proyectos destacados, un índice con vista previa y fichas con galería de imágenes. Estética editorial oscura con tipografía Bricolage Grotesque." />
-  <meta name="description" content="Diseño que comunica. Tecnología que resuelve. Gustavo Cartes Escobar, diseñador gráfico y desarrollador web en Concepción, Chile: diseño editorial, sitios web, dashboards y automatización con n8n." />
+  <title>Gustavo Cartes — Diseñador gráfico integral en Concepción, Chile</title>
+  <meta name="claude:search" content="Portafolio de Gustavo Cartes Escobar, diseñador gráfico integral en Concepción, Chile: diseño editorial, desarrollo web, IA aplicada al diseño, dashboards y automatización. Inicio con proyectos y servicios, páginas por proyecto y por servicio. Estética editorial oscura con tipografía Bricolage Grotesque." />
+  <meta name="description" content="Diseño editorial, memorias institucionales, sitios web, dashboards y automatización con n8n. Diseño gráfico integral con IA aplicada y criterio profesional." />
   <link rel="canonical" href="https://gustavocartes.netlify.app/" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -15,13 +15,17 @@
   <meta property="og:locale" content="es_CL" />
   <meta property="og:site_name" content="Gustavo Cartes Escobar" />
   <meta property="og:url" content="https://gustavocartes.netlify.app/" />
-  <meta property="og:title" content="Gustavo Cartes Escobar — Diseño + código" />
-  <meta property="og:description" content="Diseñador gráfico y desarrollador web en Concepción, Chile: diseño editorial, sitios web, dashboards y automatización con n8n." />
+  <meta property="og:title" content="Gustavo Cartes — Diseñador gráfico integral · Diseño + código" />
+  <meta property="og:description" content="Diseño editorial, memorias institucionales, sitios web, dashboards y automatización con n8n. Diseño gráfico integral con IA aplicada y criterio profesional." />
   <meta property="og:image" content="https://gustavocartes.netlify.app/img/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Sitio web de la Red de Parques Urbanos Biobío en computador y teléfono" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gustavo Cartes — Diseñador gráfico integral · Diseño + código" />
+  <meta name="twitter:description" content="Diseño editorial, memorias institucionales, sitios web, dashboards y automatización con n8n. Diseño gráfico integral con IA aplicada y criterio profesional." />
+  <meta name="twitter:image" content="https://gustavocartes.netlify.app/img/og.jpg" />
+  <link rel="preload" as="image" href="img/parques-biobio/portada-800.webp" imagesrcset="img/parques-biobio/portada-800.webp 800w, img/parques-biobio/portada.webp 1600w" imagesizes="(max-width: 900px) 90vw, 40vw" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Martian+Mono:wdth,wght@75..112.5,300..500&display=swap" rel="stylesheet" />
@@ -29,6 +33,33 @@
   <script>
     // aplica el tema guardado antes de pintar (evita parpadeo)
     try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://gustavocartes.netlify.app/#person",
+        "name": "Gustavo Cartes Escobar",
+        "url": "https://gustavocartes.netlify.app/",
+        "jobTitle": "Diseñador gráfico integral",
+        "description": "Diseñador gráfico integral: comunicación visual, diseño editorial, desarrollo digital, automatización e inteligencia artificial integrada a procesos creativos y productivos.",
+        "email": "mailto:gustavocartes@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Concepción", "addressRegion": "Biobío", "addressCountry": "CL" },
+        "knowsAbout": ["Diseño gráfico", "Diseño editorial", "Memorias institucionales", "Identidad visual", "Desarrollo web", "WordPress", "Dashboards", "Automatización con n8n", "Integración de API", "Inteligencia artificial aplicada al diseño", "Automatización de procesos creativos", "Fotografía institucional", "Producción audiovisual"],
+        "sameAs": ["https://www.linkedin.com/in/gcartese/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://gustavocartes.netlify.app/#website",
+        "url": "https://gustavocartes.netlify.app/",
+        "name": "Gustavo Cartes Escobar",
+        "inLanguage": "es-CL",
+        "publisher": { "@id": "https://gustavocartes.netlify.app/#person" }
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -40,7 +71,7 @@
   <div class="preview" id="preview"></div>
 
   <header class="nav">
-    <a href="#top" class="logo" aria-label="Gustavo Cartes Escobar, inicio">
+    <a href="#top" class="logo">
       <span class="mono-mark">GC</span>
       <span class="logo-txt">Gustavo<br />Cartes</span>
     </a>
@@ -56,22 +87,24 @@
   <nav class="menu" id="menu" aria-hidden="true">
     <a href="#trabajo"><small>01</small>Trabajo</a>
     <a href="#servicios"><small>02</small>Servicios</a>
-    <a href="#sobre-mi"><small>03</small>Sobre mí</a>
-    <a href="#contacto"><small>04</small>Contacto</a>
+    <a href="#ia"><small>03</small>IA aplicada</a>
+    <a href="#sobre-mi"><small>04</small>Sobre mí</a>
+    <a href="#contacto"><small>05</small>Contacto</a>
   </nav>
 
   <main id="top">
     <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="hero-type">
-        <p class="role mono">■ Gustavo Cartes Escobar · Concepción, Chile</p>
-        <h1 class="stretch" aria-label="Diseño + código.">
+        <p class="role mono">■ Gustavo Cartes Escobar · Concepción, Chile <span class="role-tag">Diseño + Tecnología + IA</span></p>
+        <p class="display stretch" aria-hidden="true">
           <span class="line">Diseño</span>
           <span class="line accent">+ código.</span>
-        </h1>
-        <p class="lede"><b>Diseño que comunica. Tecnología que resuelve.</b> Diseñador gráfico con formación en programación: creo publicaciones, sitios web, dashboards y flujos automatizados para necesidades concretas.</p>
+        </p>
+        <h1 class="h1-desc">Diseño integral, tecnología y soluciones digitales.</h1>
+        <p class="lede">Diseñador gráfico integral: comunicación visual, desarrollo digital e inteligencia artificial integrada a procesos creativos y productivos.</p>
         <ul class="skills mono" aria-label="Especialidades">
-          <li><a href="#trabajo" data-filtro="Editorial">Diseño editorial</a></li><li><a href="#trabajo" data-filtro="Digital">Desarrollo web</a></li><li><a href="#trabajo" data-filtro="Dashboards">Dashboards</a></li><li><a href="#trabajo" data-filtro="Dashboards">Automatización n8n</a></li>
+          <li><a href="#trabajo" data-filtro="Editorial">Diseño editorial</a></li><li><a href="#trabajo" data-filtro="Digital">Desarrollo web</a></li><li><a href="#trabajo" data-filtro="Dashboards">Dashboards</a></li><li><a href="#trabajo" data-filtro="Dashboards">Automatización n8n</a></li><li><a href="#ia">IA aplicada</a></li>
         </ul>
       </div>
 
@@ -118,78 +151,99 @@
       <div class="services-intro">
         <h2 class="h-big">Qué<br /><span class="accent">hago</span></h2>
         <p>Del diseño al código: de la grilla a la preprensa, y del PDF a la web, el dashboard o el flujo automatizado. Sin pasar de mano en mano y sin que nada se pierda en el camino.</p>
-        <p>Trabajo con clubes deportivos, consultoras, instituciones, agencias y pequeñas empresas de Chile y Latinoamérica.</p>
+        <p>Trabajo con clubes deportivos, consultoras, instituciones, agencias y pequeñas empresas: presencial en Concepción y remoto en todo Chile y Latinoamérica.</p>
+        <a href="/servicios/" class="link-u">Todos los servicios →</a>
       </div>
 
       <div class="acc">
         <details open>
-          <summary><span class="acc-n mono">01</span>Libros y publicaciones<i></i></summary>
+          <summary><span class="acc-n mono">A</span><h3>Diseño gráfico y editorial</h3><i></i></summary>
           <div class="acc-body">
-            <p>Libros institucionales, conmemorativos y de archivo. Sistemas editoriales con portadillas, retratos, citas y fotografía que sostienen la lectura de principio a fin.</p>
-            <p>También diseño lanzamientos para sellos discográficos y editoriales independientes de España, Alemania, Inglaterra, Brasil y otros países: vinilos LP y EP, libros y material impreso, trabajados a distancia.</p>
-            <ul class="chips"><li>Diagramación</li><li>Portadas y portadillas</li><li>Vinilos LP · EP</li><li>Tratamiento fotográfico</li><li>Preprensa</li></ul>
-            <p class="mono small">Ej: MINVU 60 Años · Aurora de Chile · Chaos in the Sun (España)</p>
+            <p>Libros institucionales y conmemorativos, memorias anuales, planes e informes técnicos. Sistemas editoriales que ordenan mucha información y la vuelven legible, de la grilla a la preprensa.</p>
+            <p>También identidad visual, campañas y dirección de arte, y lanzamientos para sellos discográficos y editoriales independientes de España, Alemania, Inglaterra, Brasil y otros países: vinilos, libros y material impreso, trabajados a distancia.</p>
+            <ul class="chips"><li>Diseño editorial</li><li>Memorias institucionales</li><li>Informes y planes</li><li>Identidad visual</li><li>Campañas</li><li>Dirección de arte</li><li>Kits para redes</li><li>Preprensa</li></ul>
+            <p class="mono small">Ej: MINVU 60 Años · Memorias Deportes Concepción · PLADECO Coronel y Penco · Chaos in the Sun (España)</p>
+            <a href="/servicios/diseno-editorial/" class="link-u acc-link">Diseño gráfico y editorial →</a>
           </div>
         </details>
         <details>
-          <summary><span class="acc-n mono">02</span>Memorias anuales<i></i></summary>
+          <summary><span class="acc-n mono">B</span><h3>Desarrollo digital</h3><i></i></summary>
           <div class="acc-body">
-            <p>Memorias que se leen como una revista: la historia del año, las personas y los números, con estados financieros integrados al mismo lenguaje visual.</p>
-            <ul class="chips"><li>Sistema editorial anual</li><li>Fichas y plantillas</li><li>Datos e indicadores</li><li>Estados financieros</li></ul>
-            <p class="mono small">Ej: Deportes Concepción 2023 · 2024 · 2025</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="acc-n mono">03</span>Planes e informes<i></i></summary>
-          <div class="acc-body">
-            <p>Documentos técnicos y municipales hechos legibles: diagnósticos, matrices, mapas y árboles de problemas que se entienden a primera vista.</p>
-            <ul class="chips"><li>Infografía</li><li>Mapas y gráficos</li><li>Tablas y matrices</li><li>Sistemas de color por eje</li></ul>
-            <p class="mono small">Ej: PLADECO Coronel · PLADECO Penco · PACCC Nacimiento</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="acc-n mono">04</span>Web y redes<i></i></summary>
-          <div class="acc-body">
-            <p>Sitios institucionales y comerciales, landing pages, memorias interactivas y manuales de marca en línea, diseñados y programados por mí. Además, estrategias comunicacionales, contenido para redes y sistemas de plantillas editables para que equipos sin conocimientos de diseño creen sus propias piezas.</p>
-            <ul class="chips"><li>Desarrollo web</li><li>WordPress</li><li>Formularios e integraciones</li><li>Mantención</li><li>Kits en Canva</li><li>Manuales web</li></ul>
+            <p>Sitios institucionales y comerciales, memorias interactivas, manuales de marca en línea y plataformas web, diseñados y programados por mí: de la interfaz al código, en WordPress o a medida.</p>
+            <p>Uso IA como asistente para escribir y revisar código; la arquitectura, las pruebas y la accesibilidad las decido y reviso yo.</p>
+            <ul class="chips"><li>Diseño web</li><li>WordPress</li><li>UI/UX</li><li>Plataformas digitales</li><li>Formularios e integraciones</li><li>Mantención</li></ul>
             <p class="mono small">Ej: minvubiobio.cl · parques.minvubiobio.cl · elconce.cl/memoria2025 · elconce.cl/kit2026</p>
+            <a href="/servicios/desarrollo-web/" class="link-u acc-link">Desarrollo web →</a>
           </div>
         </details>
         <details>
-          <summary><span class="acc-n mono">05</span>Dashboards y automatización<i></i></summary>
+          <summary><span class="acc-n mono">C</span><h3>IA aplicada</h3><i></i></summary>
           <div class="acc-body">
-            <p>Dashboards, sistemas de seguimiento y reportes automáticos; conexión entre plataformas por API (como Meta) y flujos con n8n que eliminan el trabajo repetitivo. También asesoría en proyectos digitales y en cómo incorporar la inteligencia artificial al trabajo diario.</p>
-            <ul class="chips"><li>Dashboards</li><li>Automatización con n8n</li><li>APIs e integraciones</li><li>PHP · MySQL</li><li>IA aplicada</li><li>Consultoría digital</li></ul>
-            <p class="mono small">Ej: Control financiero · Panel de redes sociales · EcoGuía (Red de Parques)</p>
+            <p>Integro la inteligencia artificial en la investigación, la conceptualización, la producción y el control de calidad, y la llevo a herramientas concretas: asistentes, resúmenes y reportes. La IA acelera; el criterio y la responsabilidad final son míos.</p>
+            <ul class="chips"><li>Investigación asistida</li><li>Conceptualización</li><li>Generación y edición de imágenes</li><li>Producción de contenidos</li><li>Asistentes con IA</li><li>Supervisión humana</li></ul>
+            <p class="mono small">Ej: EcoGuía (Red de Parques) · Balance semanal con IA (Panel de redes)</p>
+            <a href="#ia" class="link-u acc-link">Cómo uso la IA ↓</a>
           </div>
         </details>
         <details>
-          <summary><span class="acc-n mono">06</span>Foto y video<i></i></summary>
+          <summary><span class="acc-n mono">D</span><h3>Automatización y datos</h3><i></i></summary>
           <div class="acc-body">
-            <p>Fotografía periodística e institucional, reels y video corto con cámara estabilizada 4K y tomas aéreas con dron. También mapas y datos animados para explicar información pública, y mini documentales con testimonios.</p>
-            <ul class="chips"><li>Fotografía institucional</li><li>Reels y video corto</li><li>Cámara estabilizada 4K</li><li>Dron</li><li>Mapas y datos animados</li></ul>
+            <p>Dashboards, sistemas de seguimiento y reportes automáticos; conexión entre plataformas por API (como Meta) y flujos con n8n que eliminan el trabajo repetitivo, con servicios de IA donde aportan. También asesoría en proyectos digitales.</p>
+            <ul class="chips"><li>Dashboards</li><li>Automatización con n8n</li><li>APIs e integraciones</li><li>Reportes automáticos</li><li>PHP · MySQL</li><li>Consultoría digital</li></ul>
+            <p class="mono small">Ej: Control financiero · Panel de redes sociales · Red de Parques</p>
+            <a href="/servicios/dashboards-automatizacion/" class="link-u acc-link">Dashboards y automatización →</a>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-n mono">E</span><h3>Fotografía y audiovisual</h3><i></i></summary>
+          <div class="acc-body">
+            <p>Fotografía periodística e institucional, reels y video corto con cámara estabilizada 4K y tomas aéreas con dron. También mapas y datos animados para explicar información pública, y mini documentales con testimonios: grabación, edición y postproducción.</p>
+            <ul class="chips"><li>Fotografía institucional</li><li>Reels y video corto</li><li>Cámara estabilizada 4K</li><li>Dron</li><li>Mapas y datos animados</li><li>Postproducción</li></ul>
             <p class="mono small">Ej: Reels desvíos Esmeralda · Ciclovías del Biobío · Quidico</p>
+            <a href="/servicios/fotografia-video/" class="link-u acc-link">Fotografía y audiovisual →</a>
           </div>
         </details>
       </div>
     </section>
 
+    <!-- ============ IA APLICADA ============ -->
+    <section id="ia" class="ia">
+      <h2 class="h-big">IA aplicada<br /><span class="accent">al diseño</span></h2>
+      <p class="ia-intro">Uso inteligencia artificial en todo el proceso, no para reemplazar el diseño sino para llegar más lejos con el mismo criterio. <b>La IA acelera; la dirección, la validación y la responsabilidad final son mías.</b></p>
+      <!-- IA:etapas -->
+      <ol class="ia-steps">
+        <li class="ia-head mono" aria-hidden="true"><span>#</span><span>Etapa</span><span>La IA asiste en…</span><span>Criterio profesional</span></li>
+        <li><span class="mono">01</span><h3>Investigación</h3><p><span class="mono ia-k">IA asiste</span>Ordenar antecedentes, resumir documentos largos y comparar referentes.</p><p><span class="mono ia-k">Decido yo</span>Qué información importa, y verificarla.</p></li>
+        <li><span class="mono">02</span><h3>Conceptualización</h3><p><span class="mono ia-k">IA asiste</span>Explorar más alternativas de enfoque y de texto en menos tiempo.</p><p><span class="mono ia-k">Decido yo</span>El concepto.</p></li>
+        <li><span class="mono">03</span><h3>Dirección de arte</h3><p><span class="mono ia-k">IA asiste</span>Bocetos y pruebas rápidas de composición.</p><p><span class="mono ia-k">Decido yo</span>El lenguaje visual, y descartar lo genérico.</p></li>
+        <li><span class="mono">04</span><h3>Producción gráfica</h3><p><span class="mono ia-k">IA asiste</span>Edición y ajuste de imágenes, tareas repetitivas de diagramación.</p><p><span class="mono ia-k">Decido yo</span>Composición, tipografía y preprensa.</p></li>
+        <li><span class="mono">05</span><h3>Desarrollo digital</h3><p><span class="mono ia-k">IA asiste</span>Escribir y revisar código.</p><p><span class="mono ia-k">Decido yo</span>Arquitectura, pruebas y accesibilidad.</p></li>
+        <li><span class="mono">06</span><h3>Automatización</h3><p><span class="mono ia-k">IA asiste</span>Clasificar y resumir información dentro de flujos n8n.</p><p><span class="mono ia-k">Decido yo</span>El diseño del flujo y la revisión de sus resultados.</p></li>
+        <li><span class="mono">07</span><h3>Control de calidad</h3><p><span class="mono ia-k">IA asiste</span>Revisión de ortografía, consistencia y datos.</p><p><span class="mono ia-k">Decido yo</span>La aprobación final, siempre humana.</p></li>
+      </ol>
+      <!-- /IA:etapas -->
+      <div class="ia-foot">
+        <p><span class="mono ia-k">En la práctica</span><a href="/proyectos/red-de-parques-urbanos-biobio/">EcoGuía</a>, el asistente con IA que responde las 24 horas las consultas de la Red de Parques Urbanos Biobío, y el <a href="/proyectos/panel-de-redes-sociales/">panel de redes</a> que redacta con IA un balance semanal que luego reviso.</p>
+        <a href="/servicios/ia-aplicada-al-diseno/" class="link-u">IA aplicada al diseño →</a>
+      </div>
+    </section>
+
     <!-- ============ SOBRE MÍ ============ -->
     <section id="sobre-mi" class="about">
-      <p class="mono label">■ Sobre mí</p>
+      <h2 class="mono label">■ Sobre mí</h2>
       <!-- Tu foto: guárdala como img/yo.jpg y aparecerá sola aquí -->
       <figure class="me"><img src="img/yo.jpg" alt="Gustavo Cartes Escobar" width="480" height="600" loading="lazy" onerror="this.parentElement.remove()" /></figure>
       <p class="manifesto">Llevo <b><span id="anios-exp">17</span> años</b> —desde 2009— diseñando en el Biobío para instituciones, municipios y clubes. Creo que un documento oficial no tiene por qué ser aburrido: <b>la información también se diseña</b>.</p>
       <div class="about-more">
         <p>Desde 2014 trabajo en el área de comunicaciones de la Seremi de Vivienda y Urbanismo del Biobío, donde fui subrogante de la Unidad de Comunicaciones. Ahí veo prensa, redes, sitios web y herramientas digitales, además de fotografía, reels y video con dron. He participado en el sitio institucional del MINVU Biobío, en la plataforma Parques MINVU y en un chatbot con IA para los parques.</p>
         <p>Mi formación en programación me permitió llevar el trabajo más allá del diseño: sitios web, plataformas, sistemas y herramientas de automatización. Lo que me distingue es unir <b>diseño, comunicación y tecnología</b> para entregar una solución completa, no solo una pieza gráfica.</p>
-        <p>Uso inteligencia artificial como apoyo en programación, contenidos y automatización. Para mí es <b>una herramienta más, no un reemplazo del criterio profesional</b>.</p>
+        <p>Integro la inteligencia artificial en los procesos de ejecución: programación, contenidos y automatización. Para mí es <b>una herramienta más, no un reemplazo del criterio profesional</b>.</p>
       </div>
       <dl class="stats">
-        <div><dt class="mono">Años de oficio</dt><dd data-count="17" id="stat-anios">0</dd></div>
-        <div><dt class="mono">Páginas diagramadas</dt><dd data-count="971">0</dd></div>
-        <div><dt class="mono">Proyectos</dt><dd data-count="12" id="stat-proyectos">0</dd></div>
-        <div><dt class="mono">Instituciones</dt><dd data-count="7">0</dd></div>
+        <div><dt class="mono">Años de oficio</dt><dd data-count="17" id="stat-anios">17</dd></div>
+        <div><dt class="mono">Páginas diagramadas</dt><dd data-count="971">971</dd></div>
+        <div><dt class="mono">Proyectos</dt><dd data-count="20" id="stat-proyectos">20</dd></div>
+        <div><dt class="mono">Instituciones</dt><dd data-count="7">7</dd></div>
       </dl>
       <div class="tools mono">
         <span>InDesign</span><span>Illustrator</span><span>Photoshop</span><span>Figma</span><span>Canva</span><span>HTML · CSS · JS</span><span>PHP · MySQL</span><span>WordPress</span><span>n8n</span><span>IA</span>
@@ -198,7 +252,7 @@
         <h3 class="mono label">■ Experiencia</h3>
         <ol>
           <li><span class="mono">2014 – hoy</span><b>Profesional de comunicaciones<small>Diseño de campañas, redes institucionales, sitios web y herramientas digitales. Subrogante de la Unidad de Comunicaciones: prensa y coordinación de contenidos.</small></b><span class="mono">Seremi MINVU Biobío</span></li>
-          <li><span class="mono">2014 – hoy</span><b>Diseñador gráfico y desarrollador web<small>Soluciones digitales y diseño editorial para clubes, instituciones, sellos y editoriales de Chile y el extranjero, en remoto.</small></b><span class="mono">Independiente</span></li>
+          <li><span class="mono">2014 – hoy</span><b>Diseñador gráfico integral<small>Soluciones digitales y diseño editorial para clubes, instituciones, sellos y editoriales de Chile y el extranjero, en remoto.</small></b><span class="mono">Independiente</span></li>
           <li><span class="mono">2009 – 2012</span><b>Diseñador gráfico</b><span class="mono">Municipalidad de Lota</span></li>
         </ol>
       </div>
@@ -221,7 +275,7 @@
 
       <div class="contact-grid">
         <div class="contact-info">
-          <p class="intro">Si tienes un proyecto en mente, escríbeme y lo conversamos. Respondo en menos de 48 horas.</p>
+          <p class="intro">Si tienes un proyecto en mente, escríbeme y lo conversamos. Respondo en menos de 48 horas. Trabajo presencial en Concepción y remoto en todo Chile y Latinoamérica.</p>
           <ul class="links mono">
             <li class="mail-row"><a href="mailto:gustavocartes@gmail.com">gustavocartes@gmail.com <span>↗</span></a><button type="button" class="copy" id="copiar" data-mail="gustavocartes@gmail.com">Copiar</button></li>
             <li><a href="https://wa.me/56965783741" target="_blank" rel="noopener">WhatsApp · +56 9 6578 3741 <span>↗</span></a></li>
@@ -254,6 +308,9 @@
         </form>
       </div>
 
+      <nav class="footer-nav mono" aria-label="Servicios">
+        <a href="/servicios/diseno-editorial/">Diseño editorial</a><a href="/servicios/desarrollo-web/">Desarrollo web</a><a href="/servicios/ia-aplicada-al-diseno/">IA aplicada</a><a href="/servicios/dashboards-automatizacion/">Dashboards y automatización</a><a href="/servicios/fotografia-video/">Fotografía y audiovisual</a><a href="/proyectos/">Todos los proyectos</a>
+      </nav>
       <footer class="footer mono">
         <span>© <span id="anio"></span> Gustavo Cartes Escobar</span>
         <span id="reloj">Concepción —:—</span>
@@ -268,11 +325,12 @@
   <!-- FICHA DE PROYECTO -->
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <div class="modal" id="modal" aria-hidden="true">
+  <div class="modal" id="modal" aria-hidden="true" inert>
     <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-titulo">
       <header class="sheet-head">
         <p class="mono" id="m-meta"></p>
         <div class="sheet-actions">
+          <a class="close ghost" id="m-page" href="/proyectos/">Página del proyecto</a>
           <button class="close ghost" id="m-share" type="button">Copiar enlace</button>
           <button class="close" id="m-cerrar" type="button" aria-label="Cerrar ficha">Cerrar ✕</button>
         </div>

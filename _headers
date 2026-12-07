@@ -1,0 +1,8 @@
+# Caché: imágenes 30 días; el resto se revalida en cada visita (Netlify usa ETag)
+/img/*
+  Cache-Control: public, max-age=2592000
+/favicon.*
+  Cache-Control: public, max-age=2592000
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff

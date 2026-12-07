@@ -6,6 +6,8 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 /* ---------- Utilidades ---------- */
 const slug = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const thumb = (src) => src.replace(/portada\.jpg$/, "portada-800.jpg");
+const webp = (src) => src.replace(/\.jpg$/, ".webp"); // cada JPG tiene su versión WebP (más liviana)
+const pagina = (p) => `/proyectos/${slug(p.serie || p.titulo)}/`; // página propia de cada proyecto
 
 // Imagen con versión liviana (800px) y completa (1600px); el navegador elige.
 function visual(p, { sizes = "(max-width: 900px) 100vw, 33vw", eager = false } = {}) {
@@ -13,8 +15,8 @@ function visual(p, { sizes = "(max-width: 900px) 100vw, 33vw", eager = false } =
     const corto = p.titulo.split(" ").slice(0, 2).join("<br>");
     return `<div class="ph" style="background:${p.color}"><b>${corto}</b></div>`;
   }
-  const set = /portada\.jpg$/.test(p.imagen) ? `srcset="${thumb(p.imagen)} 800w, ${p.imagen} 1600w" sizes="${sizes}"` : "";
-  return `<img src="${p.imagen}" ${set} alt="${p.titulo} — ${p.tipo} para ${p.cliente}" width="1600" height="1200" ${eager ? "" : 'loading="lazy"'} decoding="async" style="background:${p.color}" />`;
+  const set = /portada\.jpg$/.test(p.imagen) ? `srcset="${webp(thumb(p.imagen))} 800w, ${webp(p.imagen)} 1600w" sizes="${sizes}"` : "";
+  return `<img src="${webp(p.imagen)}" ${set} alt="${p.titulo} — ${p.tipo} para ${p.cliente}" width="1600" height="1200" ${eager ? "" : 'loading="lazy"'} decoding="async" style="background:${p.color}" />`;
 }
 
 let toastT;
@@ -128,29 +130,35 @@ $("#total").textContent = `(${String(PROYECTOS.length).padStart(2, "0")})`;
 
 PROYECTOS.forEach((p, i) => {
   if (p.destacado) {
-    const b = document.createElement("button");
+    const b = document.createElement("a");
+    b.href = pagina(p);
     b.className = "feat reveal"; b.dataset.cat = p.categoria; b.dataset.cursor = "Ver";
-    b.setAttribute("aria-label", `${p.titulo}, ${p.tipo} para ${p.cliente}, ${p.anio}`);
     b.innerHTML = `
       <div class="feat-media"><span class="feat-tag mono">■ ${p.categoria} · ${p.tipo}</span>${visual(p)}</div>
       <div class="feat-foot"><div><h3>${p.titulo}</h3><p class="mono">${p.cliente} · ${p.anio}</p></div><span class="arrow" aria-hidden="true">→</span></div>`;
-    b.addEventListener("click", () => abrir(i));
+    b.addEventListener("click", (e) => fichaRapida(e, i));
     destacados.appendChild(b);
   }
   if (p.destacado) return;
   const li = document.createElement("li");
   li.dataset.cat = p.categoria;
-  li.innerHTML = `<button data-cursor="Abrir" aria-label="${p.titulo}, ${p.tipo} para ${p.cliente}, ${p.anio}">
+  li.innerHTML = `<a class="ix-btn" href="${pagina(p)}" data-cursor="Abrir">
       <span class="ix-main"><span class="ix-name">${p.titulo}</span><span class="ix-meta mono">${p.tipo} · ${p.cliente}</span></span>
       <span class="ix-year mono">${p.anio}</span>
       <span class="ix-arrow" aria-hidden="true">→</span>
-    </button>`;
+    </a>`;
   const btn = li.firstElementChild;
-  btn.addEventListener("click", () => abrir(i));
+  btn.addEventListener("click", (e) => fichaRapida(e, i));
   btn.addEventListener("mouseenter", () => mostrarPreview(p));
   btn.addEventListener("mouseleave", ocultarPreview);
   indice.appendChild(li);
 });
+
+/* Clic normal: ficha rápida sin salir del inicio. Ctrl/Cmd/clic medio: abre la página del proyecto. */
+function fichaRapida(e, i) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault(); abrir(i);
+}
 
 /* Filtros con contador + "ver todos" */
 const cats = ["Todos", ...new Set(PROYECTOS.map((p) => p.categoria))];
@@ -194,7 +202,7 @@ verMas.addEventListener("click", () => {
   desplegado = !desplegado;
   const primeraExtra = desplegado && $("#indice li.extra");
   filtrar();
-  if (primeraExtra) $("button", primeraExtra).focus({ preventScroll: true });
+  if (primeraExtra) $("a", primeraExtra).focus({ preventScroll: true });
   else if (!desplegado) $("#indice-wrap").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 });
 
@@ -259,8 +267,10 @@ function abrir(i, { historial = "push", ed = 0 } = {}) {
   const link2 = $("#m-link2");
   link2.hidden = !p.enlace2;
   if (p.enlace2) { link2.href = p.enlace2; link2.lastChild.textContent = p.enlace2Texto || "Ver en Instagram"; }
+  $("#m-page").href = pagina(serie);
   $("#m-cover").innerHTML = visual(p, { sizes: "(max-width: 960px) 100vw, 900px", eager: true });
-  $("#m-media").innerHTML = (p.galeria || []).map((src) => `<img src="${src}" alt="${p.titulo}, detalle" width="1600" height="1200" loading="lazy" decoding="async" />`).join("");
+  const nG = (p.galeria || []).length;
+  $("#m-media").innerHTML = (p.galeria || []).map((src, k) => `<img src="${webp(src)}" alt="${p.titulo} (${p.tipo}): imagen ${k + 1} de ${nG}" width="1600" height="1200" loading="lazy" decoding="async" />`).join("");
   const prev = PROYECTOS[(actual - 1 + PROYECTOS.length) % PROYECTOS.length], next = PROYECTOS[(actual + 1) % PROYECTOS.length];
   $("#m-prev").innerHTML = `← <span>${prev.titulo}</span>`;
   $("#m-next").innerHTML = `<span>${next.titulo}</span> →`;
@@ -270,7 +280,7 @@ function abrir(i, { historial = "push", ed = 0 } = {}) {
   else if (historial === "replace") history.replaceState(yaAbierta ? history.state : { ficha: true }, "", hash);
   else if (location.hash !== hash) history.replaceState(history.state, "", hash); // enlace antiguo → dirección actual
   document.title = `${p.titulo} — Gustavo Cartes Escobar`;
-  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); modal.inert = false;
   document.body.style.overflow = "hidden";
   ocultarPreview(); clearInterval(reelT);
   if (!yaAbierta) $("#m-cerrar").focus({ preventScroll: true });
@@ -278,7 +288,7 @@ function abrir(i, { historial = "push", ed = 0 } = {}) {
 const tituloBase = document.title;
 function cerrar({ historial = true } = {}) {
   if (!modal.classList.contains("open")) return;
-  modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+  modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); modal.inert = true;
   document.body.style.overflow = "";
   document.title = tituloBase;
   if (historial && location.hash.startsWith("#p/")) {
@@ -322,7 +332,7 @@ mEds.addEventListener("keydown", (e) => {
 });
 $("#m-prev").addEventListener("click", () => abrir(actual - 1, { historial: "replace" }));
 $("#m-next").addEventListener("click", () => abrir(actual + 1, { historial: "replace" }));
-$("#m-share").addEventListener("click", () => copiar(location.href, "Enlace del proyecto copiado"));
+$("#m-share").addEventListener("click", () => copiar(location.origin + pagina(PROYECTOS[actual]), "Enlace del proyecto copiado"));
 modal.addEventListener("click", (e) => { if (e.target === modal) cerrar(); });
 addEventListener("keydown", (e) => {
   const open = modal.classList.contains("open");
