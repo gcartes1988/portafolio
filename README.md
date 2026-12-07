@@ -15,4 +15,4 @@ Sitio estático (HTML, CSS y JavaScript sin dependencias) publicado en Netlify. 
 
 Las capturas de herramientas internas tienen cifras, nombres y RUT cambiados.
 
-Tipografías: Archivo y Martian Mono (Google Fonts, licencia OFL).
+Tipografías: Bricolage Grotesque y Martian Mono (Google Fonts, licencia OFL).

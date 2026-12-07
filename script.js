@@ -94,7 +94,7 @@ if (finePointer && !reduce) {
         if (r.bottom < 0 || r.top > innerHeight) return;
         const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
         const w = 62 + 48 * Math.max(0, 1 - d / 260);
-        l.style.fontVariationSettings = `"wdth" ${w.toFixed(1)}`;
+        l.style.fontVariationSettings = `"wdth" ${w.toFixed(1)}, "opsz" 12`;
       });
     });
   });

@@ -13,8 +13,8 @@
   --dark-ink: #F1F1EC;
   --dark-line: #2A2A2A;
 
-  --display: "Archivo", Impact, sans-serif;
-  --sans: "Archivo", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", Impact, sans-serif;
+  --sans: "Bricolage Grotesque", system-ui, sans-serif;
   --mono: "Martian Mono", ui-monospace, monospace;
   --pad: max(clamp(1rem, 3.2vw, 3rem), calc((100vw - 1440px) / 2)); /* contenido hasta 1440 px, centrado */
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -34,7 +34,7 @@
 html { scroll-behavior: smooth; }
 body {
   background: var(--bg); color: var(--ink);
-  font-family: var(--sans); font-variation-settings: "wdth" 100;
+  font-family: var(--sans); font-variation-settings: "wdth" 100, "opsz" 12;
   font-size: 1rem; line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   transition: background .4s, color .4s;
@@ -48,9 +48,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Titulares condensados */
 .h-big, .mega, .hero h1 {
-  font-family: var(--display); font-weight: 900;
-  font-variation-settings: "wdth" 62;
-  line-height: .95; letter-spacing: -.01em; text-transform: uppercase;
+  font-family: var(--display); font-weight: 800;
+  font-variation-settings: "wdth" 62, "opsz" 12;
+  line-height: .95; letter-spacing: -.02em;
 }
 .h-big { font-size: clamp(3.5rem, 9vw, 8rem); }
 .h-big sup { font-family: var(--mono); font-variation-settings: "wdth" 87.5; font-size: 1rem; font-weight: 400; vertical-align: top; margin-left: .5rem; letter-spacing: 0; }
@@ -81,11 +81,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mono-mark {
   width: 2.4rem; height: 2.4rem; display: grid; place-items: center;
   background: var(--ink); color: var(--bg);
-  font-family: var(--display); font-weight: 900; font-variation-settings: "wdth" 62; font-size: 1.25rem;
+  font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 62, "opsz" 12; font-size: 1.25rem;
   transition: background .3s, transform .5s var(--ease);
 }
 .logo:hover .mono-mark { background: var(--accent); color: var(--accent-ink); transform: rotate(-8deg); }
-.logo-txt { font-family: var(--display); font-weight: 900; font-variation-settings: "wdth" 70; font-size: 1rem; line-height: .95; }
+.logo-txt { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 70, "opsz" 12; font-size: 1rem; line-height: .95; }
 .nav-right { display: flex; gap: .5rem; align-items: center; }
 .badge {
   display: flex; align-items: center; gap: .5rem;
@@ -110,13 +110,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .menu.open { clip-path: inset(0 0 0 0); }
 .menu a {
-  font-family: var(--display); font-weight: 900; font-variation-settings: "wdth" 62;
-  font-size: clamp(3.5rem, 12vw, 9rem); line-height: .95; text-transform: uppercase;
+  font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 62, "opsz" 12;
+  font-size: clamp(3.5rem, 12vw, 9rem); line-height: .95;
   display: flex; align-items: flex-start; gap: 1rem;
   transition: font-variation-settings .5s var(--ease), padding .5s var(--ease);
 }
 .menu a small { font-family: var(--mono); font-variation-settings: "wdth" 87.5; font-size: 1rem; font-weight: 400; margin-top: 1rem; }
-.menu a:hover { font-variation-settings: "wdth" 125; padding-left: 1rem; }
+.menu a:hover { font-variation-settings: "wdth" 125, "opsz" 12; padding-left: 1rem; }
 
 /* ---------- HERO ---------- */
 .hero {
@@ -126,7 +126,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hero h1 { font-size: clamp(4rem, 13.5vw, 13rem); }
 .stretch .line { display: block; white-space: nowrap; }
-.stretch .ch { display: inline-block; font-variation-settings: "wdth" 62; transition: font-variation-settings .35s var(--ease); }
+.stretch .ch { display: inline-block; font-variation-settings: "wdth" 62, "opsz" 12; transition: font-variation-settings .35s var(--ease); }
 .tag { font-family: var(--mono); font-variation-settings: "wdth" 87.5; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 1.5rem; max-width: 40ch; }
 
 .hero-fig { align-self: start; justify-self: end; width: min(100%, 46vh); }
@@ -135,7 +135,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-fig:hover .fig-img img { filter: none; transform: scale(1.03); }
 .fig-ph {
   width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
-  font-family: var(--display); font-weight: 900; font-variation-settings: "wdth" 62; font-size: 4rem; line-height: .95;
+  font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 62, "opsz" 12; font-size: 4rem; line-height: .95;
   color: var(--muted);
   background: repeating-linear-gradient(-45deg, transparent 0 14px, rgba(0,0,0,.04) 14px 15px);
 }
@@ -191,7 +191,7 @@ figcaption .col { display: none; color: var(--accent); }
 /* Bloques de color de relleno (cuando aún no hay imagen) */
 .ph { display: grid; place-items: center; position: relative; color: rgba(255,255,255,.95); }
 .ph::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 39px, rgba(255,255,255,.08) 39px 40px), repeating-linear-gradient(0deg, transparent 0 39px, rgba(255,255,255,.08) 39px 40px); }
-.ph b { font-family: var(--display); font-weight: 900; font-variation-settings: "wdth" 62; font-size: clamp(3rem, 8vw, 7rem); line-height: .95; text-transform: uppercase; text-align: center; position: relative; }
+.ph b { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 62, "opsz" 12; font-size: clamp(3rem, 8vw, 7rem); line-height: .95; text-align: center; position: relative; }
 
 /* Índice */
 .index { list-style: none; border-top: 1px solid var(--line); }
@@ -206,12 +206,12 @@ figcaption .col { display: none; color: var(--accent); }
 .ix-year { color: var(--muted); }
 .index button:hover .ix-year { color: inherit; }
 .ix-name {
-  font-family: var(--display); font-weight: 900; font-variation-settings: "wdth" 62;
-  font-size: clamp(2rem, 6vw, 4.5rem); line-height: .95; text-transform: uppercase;
+  font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 62, "opsz" 12;
+  font-size: clamp(2rem, 6vw, 4.5rem); line-height: .95;
   transition: font-variation-settings .6s var(--ease), transform .6s var(--ease);
   display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
 }
-.index button:hover .ix-name { font-variation-settings: "wdth" 100; transform: translateX(.6rem); }
+.index button:hover .ix-name { font-variation-settings: "wdth" 100, "opsz" 12; transform: translateX(.6rem); }
 .ix-name .pill { font-family: var(--mono); font-variation-settings: "wdth" 87.5; font-weight: 400; font-size: .75rem; letter-spacing: .05em; border: 1px solid currentColor; padding: .25rem .5rem; font-variation-settings: normal; }
 .ix-cat { color: var(--muted); text-align: right; }
 .index button:hover .ix-cat { color: inherit; }
@@ -241,12 +241,12 @@ figcaption .col { display: none; color: var(--accent); }
 .acc details:first-child { border-top: 1px solid var(--line); }
 .acc summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem;
-  font-family: var(--display); font-weight: 900; font-variation-settings: "wdth" 62;
+  font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 62, "opsz" 12;
   font-size: clamp(1.75rem, 3.6vw, 3rem); padding: 1rem 0; line-height: .95;
   transition: color .3s, font-variation-settings .5s var(--ease);
 }
 .acc summary::-webkit-details-marker { display: none; }
-.acc summary:hover { color: var(--accent); font-variation-settings: "wdth" 85; }
+.acc summary:hover { color: var(--accent); font-variation-settings: "wdth" 85, "opsz" 12; }
 .acc-n { color: var(--muted); align-self: flex-start; margin-top: .25rem; }
 .acc summary i { margin-left: auto; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1.5px solid currentColor; position: relative; flex: none; transition: all .3s; }
 .acc summary i::before, .acc summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform .3s; }
@@ -268,7 +268,7 @@ figcaption .col { display: none; color: var(--accent); }
 .stats div:first-child { padding-left: 0; }
 .stats div:last-child { border: 0; }
 .stats dt { color: var(--muted); }
-.stats dd { font-family: var(--display); font-weight: 900; font-variation-settings: "wdth" 62; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .95; }
+.stats dd { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 62, "opsz" 12; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .95; }
 .stats dd::before { content: "+"; color: var(--accent); }
 .tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.5rem; }
 .tools span { background: var(--bg-2); padding: .5rem .75rem; }
@@ -330,7 +330,7 @@ figcaption .col { display: none; color: var(--accent); }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .close { font-family: var(--mono); font-variation-settings: "wdth" 87.5; font-size: .75rem; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: .5rem .75rem; }
 .close:hover { background: var(--accent); color: var(--accent-ink); }
-.sheet-title { font-family: var(--display); font-weight: 900; font-variation-settings: "wdth" 62; font-size: clamp(3.5rem, 10vw, 8rem); line-height: .95; text-transform: uppercase; margin: 2rem 0 1.5rem; }
+.sheet-title { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 62, "opsz" 12; font-size: clamp(3.5rem, 10vw, 8rem); line-height: .95; margin: 2rem 0 1.5rem; }
 .sheet-data { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); }
 .sheet-data div { padding: .75rem 0; border-bottom: 1px solid var(--line); }
 .sheet-data dt { color: var(--muted); }
