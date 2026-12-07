@@ -16,7 +16,7 @@
   --display: "Archivo", Impact, sans-serif;
   --sans: "Archivo", system-ui, sans-serif;
   --mono: "Martian Mono", ui-monospace, monospace;
-  --pad: clamp(1rem, 3.2vw, 3rem);
+  --pad: max(clamp(1rem, 3.2vw, 3rem), calc((100vw - 1440px) / 2)); /* contenido hasta 1440 px, centrado */
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
 [data-theme="dark"] {
