@@ -392,7 +392,7 @@ form.addEventListener("submit", async (e) => {
 });
 
 /* ---------- Aparición, contadores y CTA fijo ---------- */
-$$(".work-head, .acc details, .manifesto, .stats, .contact-grid, .services-intro").forEach((el) => el.classList.add("reveal"));
+$$(".work-head, .acc details, .manifesto, .stats, .contact-grid, .services-intro, .proc-metodos").forEach((el) => el.classList.add("reveal"));
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;

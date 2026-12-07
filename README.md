@@ -6,7 +6,7 @@ Sitio estático (HTML, CSS y JavaScript sin dependencias) publicado en Netlify. 
 
 ## Estructura
 
-- `index.html` · página principal (encabezado, trabajo, servicios A–E, IA aplicada, sobre mí, contacto)
+- `index.html` · página principal (encabezado, trabajo, servicios A–E, proceso de trabajo, IA aplicada, sobre mí, contacto)
 - `proyectos.js` · datos de cada proyecto (para agregar uno, se suma un objeto al arreglo `PROYECTOS`)
 - `servicios.js` · contenido de las páginas de servicio y las 7 etapas de la IA
 - `build.js` · genera las páginas estáticas a partir de esos datos
