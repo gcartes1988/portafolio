@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gustavo Cartes Escobar — Diseñador gráfico y desarrollador web</title>
+  <meta name="claude:search" content="Portafolio personal de un diseñador gráfico y desarrollador web: proyectos de diseño editorial, sitios web, dashboards y automatización. Se navega por proyectos destacados, un índice con vista previa y fichas con galería de imágenes. Estética editorial oscura con tipografía Archivo." />
+  <meta name="description" content="Diseño que comunica. Tecnología que resuelve. Gustavo Cartes Escobar, diseñador gráfico y desarrollador web en Concepción, Chile: diseño editorial, sitios web, dashboards y automatización con n8n." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wdth,wght@75..112.5,300..500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // aplica el tema guardado antes de pintar (evita parpadeo)
+    try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#trabajo">Saltar al trabajo</a>
+
+  <!-- Cursor personalizado -->
+  <div class="cursor" id="cursor"><span id="cursor-label"></span></div>
+  <!-- Vista previa flotante del índice -->
+  <div class="preview" id="preview"></div>
+
+  <header class="nav">
+    <a href="#top" class="logo" aria-label="Gustavo Cartes Escobar, inicio">
+      <span class="mono-mark">GC</span>
+      <span class="logo-txt">GUSTAVO<br />CARTES</span>
+    </a>
+    <div class="nav-right">
+      <a href="#contacto" class="badge"><i class="dot"></i>Disponible para proyectos</a>
+      <button class="theme" id="tema" aria-label="Modo oscuro" aria-pressed="true">
+        <span class="sun">☼</span><span class="moon">☾</span>
+      </button>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menú <span class="burger"></span></button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-hidden="true">
+    <a href="#trabajo"><small>01</small>Trabajo</a>
+    <a href="#servicios"><small>02</small>Servicios</a>
+    <a href="#sobre-mi"><small>03</small>Sobre mí</a>
+    <a href="#contacto"><small>04</small>Contacto</a>
+  </nav>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-type">
+        <p class="role mono">■ Gustavo Cartes Escobar · Concepción, Chile</p>
+        <h1 class="stretch" aria-label="Diseño + código.">
+          <span class="line">DISEÑO</span>
+          <span class="line accent">+ CÓDIGO.</span>
+        </h1>
+        <p class="lede"><b>Diseño que comunica. Tecnología que resuelve.</b> Diseñador gráfico con formación en programación: creo publicaciones, sitios web, dashboards y flujos automatizados para necesidades concretas.</p>
+        <ul class="skills mono" aria-label="Especialidades">
+          <li>Diseño editorial</li><li>Desarrollo web</li><li>Dashboards</li><li>Automatización n8n</li>
+        </ul>
+      </div>
+
+      <!-- Vitrina: rota los proyectos destacados. Para usar tu foto aquí, ver README -->
+      <figure class="hero-fig">
+        <button class="reel" id="reel" type="button" data-cursor="Ver" aria-describedby="reel-cap"></button>
+        <figcaption id="reel-cap"><span class="mono" id="reel-n">Fig. 01</span><span id="reel-t"></span><span class="reel-dots" id="reel-dots" aria-hidden="true"></span></figcaption>
+      </figure>
+
+      <div class="hero-bottom">
+        <div class="trust">
+          <p class="mono">Han confiado en mi trabajo</p>
+          <ul>
+            <li>Deportes Concepción</li><li>MINVU Biobío</li><li>Mun. de Coronel</li><li>Mun. de Penco</li><li>Mun. de Nacimiento</li><li>Mun. de Lota</li>
+          </ul>
+        </div>
+        <div class="ctas">
+          <a href="#contacto" class="btn"><span class="btn-ico">→</span>Hablemos de tu proyecto</a>
+          <a href="#trabajo" class="link-u">Ver trabajo ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRABAJO ============ -->
+    <section id="trabajo" class="work">
+      <div class="work-head">
+        <h2 class="h-big">TRA<br />BAJO<sup id="total"></sup></h2>
+      </div>
+      <div class="work-bar">
+        <div class="tabs" id="filtros" role="group" aria-label="Filtrar proyectos"></div>
+        <p class="count mono" id="contador" aria-live="polite"></p>
+      </div>
+
+      <div class="featured" id="destacados"></div>
+      <div id="indice-wrap">
+        <h3 class="index-title mono">Más proyectos</h3>
+        <ol class="index" id="indice"></ol>
+        <button class="index-more" id="ver-mas" type="button" aria-expanded="false" aria-controls="indice" hidden></button>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section id="servicios" class="services dark">
+      <div class="services-intro">
+        <h2 class="h-big">QUÉ<br /><span class="accent">HAGO</span></h2>
+        <p>Del diseño al código: de la grilla a la preprensa, y del PDF a la web, el dashboard o el flujo automatizado. Sin pasar de mano en mano y sin que nada se pierda en el camino.</p>
+        <p>Trabajo con clubes deportivos, consultoras, instituciones, agencias y pequeñas empresas de Chile y Latinoamérica.</p>
+      </div>
+
+      <div class="acc">
+        <details open>
+          <summary><span class="acc-n mono">01</span>LIBROS Y PUBLICACIONES<i></i></summary>
+          <div class="acc-body">
+            <p>Libros institucionales, conmemorativos y de archivo. Sistemas editoriales con portadillas, retratos, citas y fotografía que sostienen la lectura de principio a fin.</p>
+            <p>También diseño lanzamientos para sellos discográficos y editoriales independientes de España, Alemania, Inglaterra, Brasil y otros países: vinilos LP y EP, libros y material impreso, trabajados a distancia.</p>
+            <ul class="chips"><li>Diagramación</li><li>Portadas y portadillas</li><li>Vinilos LP · EP</li><li>Tratamiento fotográfico</li><li>Preprensa</li></ul>
+            <p class="mono small">Ej: MINVU 60 Años · Aurora de Chile · Chaos in the Sun (España)</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-n mono">02</span>MEMORIAS ANUALES<i></i></summary>
+          <div class="acc-body">
+            <p>Memorias que se leen como una revista: la historia del año, las personas y los números, con estados financieros integrados al mismo lenguaje visual.</p>
+            <ul class="chips"><li>Sistema editorial anual</li><li>Fichas y plantillas</li><li>Datos e indicadores</li><li>Estados financieros</li></ul>
+            <p class="mono small">Ej: Deportes Concepción 2023 · 2024 · 2025</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-n mono">03</span>PLANES E INFORMES<i></i></summary>
+          <div class="acc-body">
+            <p>Documentos técnicos y municipales hechos legibles: diagnósticos, matrices, mapas y árboles de problemas que se entienden a primera vista.</p>
+            <ul class="chips"><li>Infografía</li><li>Mapas y gráficos</li><li>Tablas y matrices</li><li>Sistemas de color por eje</li></ul>
+            <p class="mono small">Ej: PLADECO Coronel · PLADECO Penco · PACCC Nacimiento</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-n mono">04</span>WEB Y REDES<i></i></summary>
+          <div class="acc-body">
+            <p>Sitios institucionales y comerciales, landing pages, memorias interactivas y manuales de marca en línea, diseñados y programados por mí. Además, estrategias comunicacionales, contenido para redes y sistemas de plantillas editables para que equipos sin conocimientos de diseño creen sus propias piezas.</p>
+            <ul class="chips"><li>Desarrollo web</li><li>WordPress</li><li>Formularios e integraciones</li><li>Mantención</li><li>Kits en Canva</li><li>Manuales web</li></ul>
+            <p class="mono small">Ej: minvubiobio.cl · parques.minvubiobio.cl · elconce.cl/memoria2025 · elconce.cl/kit2026</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-n mono">05</span>DASHBOARDS Y AUTOMATIZACIÓN<i></i></summary>
+          <div class="acc-body">
+            <p>Dashboards, sistemas de seguimiento y reportes automáticos; conexión entre plataformas por API (como Meta) y flujos con n8n que eliminan el trabajo repetitivo. También asesoría en proyectos digitales y en cómo incorporar la inteligencia artificial al trabajo diario.</p>
+            <ul class="chips"><li>Dashboards</li><li>Automatización con n8n</li><li>APIs e integraciones</li><li>PHP · MySQL</li><li>IA aplicada</li><li>Consultoría digital</li></ul>
+            <p class="mono small">Ej: Control financiero · Panel de redes sociales · EcoGuía (Red de Parques)</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="acc-n mono">06</span>FOTO Y VIDEO<i></i></summary>
+          <div class="acc-body">
+            <p>Fotografía periodística e institucional, reels y video corto con cámara estabilizada 4K y tomas aéreas con dron. También mapas y datos animados para explicar información pública, y mini documentales con testimonios.</p>
+            <ul class="chips"><li>Fotografía institucional</li><li>Reels y video corto</li><li>Cámara estabilizada 4K</li><li>Dron</li><li>Mapas y datos animados</li></ul>
+            <p class="mono small">Ej: Reels desvíos Esmeralda · Ciclovías del Biobío · Quidico</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="about">
+      <p class="mono label">■ Sobre mí</p>
+      <!-- Tu foto: guárdala como img/yo.jpg y aparecerá sola aquí -->
+      <figure class="me"><img src="img/yo.jpg" alt="Gustavo Cartes Escobar" width="480" height="600" loading="lazy" onerror="this.parentElement.remove()" /></figure>
+      <p class="manifesto">Llevo <b><span id="anios-exp">17</span> años</b> —desde 2009— diseñando en el Biobío para instituciones, municipios y clubes. Creo que un documento oficial no tiene por qué ser aburrido: <b>la información también se diseña</b>.</p>
+      <div class="about-more">
+        <p>Desde 2014 trabajo en el área de comunicaciones de la Seremi de Vivienda y Urbanismo del Biobío, donde fui subrogante de la Unidad de Comunicaciones. Ahí veo prensa, redes, sitios web y herramientas digitales, además de fotografía, reels y video con dron. He participado en el sitio institucional del MINVU Biobío, en la plataforma Parques MINVU y en un chatbot con IA para los parques.</p>
+        <p>Mi formación en programación me permitió llevar el trabajo más allá del diseño: sitios web, plataformas, sistemas y herramientas de automatización. Lo que me distingue es unir <b>diseño, comunicación y tecnología</b> para entregar una solución completa, no solo una pieza gráfica.</p>
+        <p>Uso inteligencia artificial como apoyo en programación, contenidos y automatización. Para mí es <b>una herramienta más, no un reemplazo del criterio profesional</b>.</p>
+      </div>
+      <dl class="stats">
+        <div><dt class="mono">Años de oficio</dt><dd data-count="17" id="stat-anios">0</dd></div>
+        <div><dt class="mono">Páginas diagramadas</dt><dd data-count="889">0</dd></div>
+        <div><dt class="mono">Proyectos</dt><dd data-count="12" id="stat-proyectos">0</dd></div>
+        <div><dt class="mono">Instituciones</dt><dd data-count="6">0</dd></div>
+      </dl>
+      <div class="tools mono">
+        <span>InDesign</span><span>Illustrator</span><span>Photoshop</span><span>Figma</span><span>Canva</span><span>HTML · CSS · JS</span><span>PHP · MySQL</span><span>WordPress</span><span>n8n</span><span>IA</span>
+      </div>
+      <div class="formacion experiencia">
+        <h3 class="mono label">■ Experiencia</h3>
+        <ol>
+          <li><span class="mono">2014 – hoy</span><b>Profesional de comunicaciones<small>Diseño de campañas, redes institucionales, sitios web y herramientas digitales. Subrogante de la Unidad de Comunicaciones: prensa y coordinación de contenidos.</small></b><span class="mono">Seremi MINVU Biobío</span></li>
+          <li><span class="mono">2014 – hoy</span><b>Diseñador gráfico y desarrollador web<small>Soluciones digitales y diseño editorial para clubes, instituciones, sellos y editoriales de Chile y el extranjero, en remoto.</small></b><span class="mono">Independiente</span></li>
+          <li><span class="mono">2009 – 2012</span><b>Diseñador gráfico</b><span class="mono">Municipalidad de Lota</span></li>
+        </ol>
+      </div>
+      <div class="formacion">
+        <h3 class="mono label">■ Formación</h3>
+        <ol>
+          <li><span class="mono">2024</span><b>Diplomado en Desarrollo de Aplicaciones</b></li>
+          <li><span class="mono">2024</span><b>Diplomado en Bases de Datos</b></li>
+          <li><span class="mono">2023</span><b>Técnicas de Protocolo y Ceremonial</b><span class="mono">8 h</span></li>
+          <li><span class="mono">2021</span><b>Manejo de Redes Sociales (Community Manager)</b><span class="mono">21 h</span></li>
+          <li><span class="mono">2020</span><b>Administración de Sitios Web con WordPress</b><span class="mono">21 h</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO (Netlify Forms) ============ -->
+    <section id="contacto" class="contact dark">
+      <h2 class="mega stretch" aria-label="Hablemos">
+        <span class="line">HABLE<span class="accent">MOS</span></span>
+      </h2>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="intro">Si tienes un proyecto en mente, escríbeme y lo conversamos. Respondo en menos de 48 horas.</p>
+          <ul class="links mono">
+            <li class="mail-row"><a href="mailto:gustavocartes@gmail.com">gustavocartes@gmail.com <span>↗</span></a><button type="button" class="copy" id="copiar" data-mail="gustavocartes@gmail.com">Copiar</button></li>
+            <li><a href="https://wa.me/56965783741" target="_blank" rel="noopener">WhatsApp · +56 9 6578 3741 <span>↗</span></a></li>
+            <li><a href="tel:+56965783741">Llamar · +56 9 6578 3741 <span>↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/gcartese/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a></li>
+          </ul>
+        </div>
+
+        <form name="contacto" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="bot-field" class="form">
+          <input type="hidden" name="form-name" value="contacto" />
+          <p hidden><label>No llenar: <input name="bot-field" /></label></p>
+
+          <fieldset class="pick">
+            <legend class="mono">¿Qué necesitas?</legend>
+            <label><input type="checkbox" name="servicio" value="Editorial / memoria" /><span>Editorial / memoria</span></label>
+            <label><input type="checkbox" name="servicio" value="Sitio web" /><span>Sitio web</span></label>
+            <label><input type="checkbox" name="servicio" value="Kit para redes" /><span>Kit para redes</span></label>
+            <label><input type="checkbox" name="servicio" value="Dashboard" /><span>Dashboard</span></label>
+            <label><input type="checkbox" name="servicio" value="Automatización n8n" /><span>Automatización n8n</span></label>
+            <label><input type="checkbox" name="servicio" value="Otro" /><span>Otro</span></label>
+          </fieldset>
+
+          <div class="row">
+            <label class="field"><span class="mono">Nombre</span><input type="text" name="nombre" autocomplete="name" required /><em class="err">Escribe tu nombre</em></label>
+            <label class="field"><span class="mono">Email</span><input type="email" name="email" autocomplete="email" inputmode="email" required /><em class="err">Revisa el formato del correo</em></label>
+          </div>
+          <label class="field"><span class="mono">Cuéntame del proyecto <small>(qué necesitas, plazo aproximado)</small></span><textarea name="mensaje" rows="4" required></textarea><em class="err">Cuéntame brevemente qué necesitas</em></label>
+          <button type="submit" class="btn btn-light" id="enviar"><span class="btn-ico">→</span><span class="btn-txt">Enviar mensaje</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <footer class="footer mono">
+        <span>© <span id="anio"></span> Gustavo Cartes Escobar</span>
+        <span id="reloj">Concepción —:—</span>
+        <a href="#top">Arriba ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- CTA fijo -->
+  <a href="#contacto" class="sticky-cta" id="sticky"><span class="mono">✉</span><span>Pide un presupuesto</span></a>
+
+  <!-- FICHA DE PROYECTO -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-titulo">
+      <header class="sheet-head">
+        <p class="mono" id="m-meta"></p>
+        <div class="sheet-actions">
+          <button class="close ghost" id="m-share" type="button">Copiar enlace</button>
+          <button class="close" id="m-cerrar" type="button" aria-label="Cerrar ficha">Cerrar ✕</button>
+        </div>
+      </header>
+      <h3 class="sheet-title" id="m-titulo"></h3>
+      <div class="sheet-eds" id="m-eds" role="tablist" aria-label="Ediciones" hidden></div>
+      <dl class="sheet-data mono" id="m-datos"></dl>
+      <div class="sheet-cover" id="m-cover"></div>
+      <p class="sheet-desc" id="m-desc"></p>
+      <dl class="sheet-caso" id="m-caso" hidden></dl>
+      <a class="btn sheet-link" id="m-link" href="#" target="_blank" rel="noopener" hidden><span class="btn-ico">↗</span>Ver proyecto en vivo</a>
+      <a class="btn sheet-link" id="m-link2" href="#" target="_blank" rel="noopener" hidden><span class="btn-ico">↗</span>Ver en Instagram</a>
+      <div class="sheet-media" id="m-media"></div>
+      <nav class="sheet-nav">
+        <button class="link-u" id="m-prev">← Anterior</button>
+        <button class="link-u" id="m-next">Siguiente →</button>
+      </nav>
+    </article>
+  </div>
+
+  <script src="proyectos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
