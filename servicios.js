@@ -27,7 +27,6 @@ const SERVICIOS = [
       ["Informes y documentos técnicos", "Diagnósticos, matrices, mapas y árboles de problemas que se entienden a primera vista."],
       ["Planes comunales (PLADECO, PACCC)", "Documentos municipales extensos con un sistema de color por eje, gráficos y cartografía."],
       ["Identidad visual y campañas", "Marcas, paletas, sistemas de plantillas y piezas para redes, con dirección de arte."],
-      ["Con IA, como herramienta", "Investigación y síntesis de antecedentes, exploración de referencias, edición de imágenes y revisión de consistencia."],
       ["Sellos y editoriales independientes", "Vinilos LP y EP, libros y material impreso para España, Alemania, Inglaterra, Brasil y otros países, a distancia."],
     ],
     secciones: [
@@ -42,7 +41,6 @@ const SERVICIOS = [
         h2: "Cómo trabajo",
         p: [
           "Parto por el contenido: qué hay que contar, a quién y en qué orden. Con eso armo la grilla, la tipografía y el sistema de color, y diagramo página a página hasta la preprensa.",
-          "Uso IA en tareas de apoyo —ordenar antecedentes, revisar consistencia y ortografía, ajustar imágenes—; <b>el diseño, la composición y la aprobación final son míos</b>.",
         ],
       },
     ],
@@ -63,7 +61,6 @@ const SERVICIOS = [
       ["Diseño UI/UX", "Interfaces claras para sitios y herramientas internas con roles de usuario."],
       ["Plataformas digitales", "Aplicaciones web con base de datos, formularios e integraciones."],
       ["Mantención", "Actualizaciones, contenido y mejoras continuas."],
-      ["Con IA, como herramienta", "Asistencia en desarrollo de código y producción de contenidos, con revisión de arquitectura, pruebas y accesibilidad."],
     ],
     secciones: [
       {
@@ -123,7 +120,6 @@ const SERVICIOS = [
         h2: "Cómo trabajo",
         p: [
           "Guion, grabación, edición, gráfica y animación pasan por las mismas manos, lo que mantiene una línea visual coherente de principio a fin.",
-          "Uso IA como apoyo en la edición de recursos visuales y en la organización del material; <b>el guion, la mirada y el montaje final son míos</b>.",
         ],
       },
     ],
@@ -131,16 +127,5 @@ const SERVICIOS = [
   },
 ];
 
-/* Las 8 etapas de la IA en el proceso (se muestran en el inicio, sección #ia) */
-const IA_ETAPAS = [
-  ["Investigación", "Análisis y síntesis de información.", "Qué información importa, y verificarla."],
-  ["Definición", "Organización de requerimientos.", "El problema y los objetivos del proyecto."],
-  ["Ideación", "Exploración de alternativas.", "El concepto y la dirección creativa."],
-  ["Diseño", "Prototipado y recursos visuales.", "El lenguaje visual, la composición y la tipografía."],
-  ["Desarrollo", "Asistencia en programación.", "Arquitectura, pruebas y accesibilidad."],
-  ["Producción", "Automatización de tareas.", "El diseño de cada flujo y la revisión de sus resultados."],
-  ["Validación", "Apoyo en pruebas y detección de errores.", "Qué se corrige y la aprobación final, siempre humana."],
-  ["Entrega", "Documentación y generación de reportes.", "Lo que se entrega y su calidad final."],
-];
 
-if (typeof module !== "undefined") module.exports = { SERVICIOS, IA_ETAPAS };
+if (typeof module !== "undefined") module.exports = { SERVICIOS };

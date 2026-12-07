@@ -5,7 +5,6 @@
      /proyectos/index.html y /proyectos/<slug>/index.html
      /servicios/index.html y /servicios/<slug>/index.html
      /404.html, /sitemap.xml
-     y las 7 etapas de la IA dentro de index.html
    Sin dependencias. Los archivos generados se suben al repositorio,
    así Netlify publica la carpeta tal cual (sin paso de compilación).
    ========================================================= */
@@ -22,7 +21,7 @@ const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "proyectos.js"), "utf8") + "\nthis.PROYECTOS = PROYECTOS;", ctx);
 const PROYECTOS = ctx.PROYECTOS;
-const { SERVICIOS, IA_ETAPAS } = require("./servicios.js");
+const { SERVICIOS } = require("./servicios.js");
 
 /* ---------- Utilidades ---------- */
 const slug = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -139,11 +138,6 @@ const PERSONA = { "@id": `${BASE}/#person` };
 function tarjeta(p) {
   return `<a class="card" href="/proyectos/${p.slug}/"><div class="card-img">${img(p)}</div><h3>${esc(p.titulo)}</h3><p class="mono">${esc(p.tipo)} · ${esc(p.cliente)} · ${esc(p.anio)}</p></a>`;
 }
-
-const etapasHTML = (h = "h3") => `<ol class="ia-steps">
-        <li class="ia-head mono" aria-hidden="true"><span>#</span><span>Etapa</span><span>La IA asiste en…</span><span>Criterio profesional</span></li>
-${IA_ETAPAS.map(([e, ia, yo], k) => `        <li><span class="mono">${String(k + 1).padStart(2, "0")}</span><${h}>${esc(e)}</${h}><p><span class="mono ia-k">IA asiste</span>${esc(ia)}</p><p><span class="mono ia-k">Decido yo</span>${esc(yo)}</p></li>`).join("\n")}
-      </ol>`;
 
 /* ---------- Páginas de proyecto ---------- */
 const urls = [["/", "1.0"]];
@@ -277,16 +271,12 @@ SERVICIOS.forEach((s) => {
     <section class="page-sec">
       <h2 class="page-h2">Qué incluye</h2>
       <ul class="incl">${s.incluye.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>
-    </section>${s.proceso ? `
-    <section class="page-sec ia" style="padding:0">
-      <h2 class="page-h2">El proceso, etapa por etapa</h2>
-      ${etapasHTML("h3")}
-    </section>` : ""}
+    </section>
 ${s.secciones.map((x) => `    <section class="page-sec">
       <h2 class="page-h2">${esc(x.h2)}</h2>
       ${x.p.map((t) => `<p>${t}</p>`).join("\n      ")}
     </section>`).join("\n")}
-    <p class="page-sec"><a class="link-u" href="/#como-trabajo">Cómo trabajo: metodologías e IA en el proceso →</a></p>
+    <p class="page-sec"><a class="link-u" href="/#como-trabajo">Cómo trabajo →</a></p>
     <section class="page-sec">
       <h2 class="page-h2">Proyectos relacionados</h2>
       <div class="cards">${proys.map(tarjeta).join("")}</div>
@@ -311,7 +301,7 @@ ${s.secciones.map((x) => `    <section class="page-sec">
   const cuerpo = `${migas(items)}
     <p class="page-kicker mono">■ Diseño, comunicación y tecnología</p>
     <h1 class="page-h1">Servicios de diseño gráfico integral</h1>
-    <p class="page-lede">Diseño, comunicación visual y soluciones digitales para instituciones, organizaciones y empresas, con inteligencia artificial integrada al proceso y criterio profesional en cada etapa.</p>
+    <p class="page-lede">Diseño, comunicación visual y soluciones digitales para instituciones, organizaciones y empresas: de la publicación impresa a la web, el dashboard y el video.</p>
     <section class="page-sec">
       <h2 class="sr-only">Líneas de servicio</h2>
       <ul class="incl">${SERVICIOS.map((s) => `<li><b><a class="link-u" href="/servicios/${s.slug}/">${esc(s.nombre)} →</a></b><span>${esc(s.lede)}</span></li>`).join("")}</ul>
@@ -319,7 +309,7 @@ ${s.secciones.map((x) => `    <section class="page-sec">
   escribir("servicios/index.html", pagina({
     ruta, actual: ruta,
     title: "Servicios de diseño gráfico integral en Concepción, Chile — Gustavo Cartes",
-    description: "Diseño editorial, memorias, planes e informes, desarrollo web, dashboards y automatización, fotografía y audiovisual, con IA integrada al proceso. Concepción y todo Chile.",
+    description: "Diseño editorial, memorias, planes e informes, desarrollo web, dashboards y automatización, fotografía y audiovisual. Presencial en Concepción y remoto en todo Chile.",
     cuerpo,
     ld: [{ "@type": "ItemList", name: "Servicios", itemListElement: SERVICIOS.map((s, k) => ({ "@type": "ListItem", position: k + 1, name: s.nombre, url: `${BASE}/servicios/${s.slug}/` })) }, ldMigas(items)],
   }));
@@ -343,16 +333,5 @@ escribir("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(([r, pr]) => `  <url><loc>${BASE}${r}</loc><lastmod>${HOY}</lastmod><priority>${pr}</priority></url>`).join("\n")}
 </urlset>
 `);
-
-/* ---------- Inicio: las 7 etapas de la IA ---------- */
-{
-  const f = path.join(ROOT, "index.html");
-  const html = fs.readFileSync(f, "utf8");
-  const a = "<!-- IA:etapas -->", b = "<!-- /IA:etapas -->";
-  if (html.includes(a) && html.includes(b)) {
-    const nuevo = html.slice(0, html.indexOf(a) + a.length) + "\n      " + etapasHTML("h3") + "\n      " + html.slice(html.indexOf(b));
-    fs.writeFileSync(f, nuevo);
-  }
-}
 
 console.log(`✓ ${urls.length} URL en el sitemap · ${PROYECTOS.length} proyectos · ${SERVICIOS.length} servicios`);

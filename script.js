@@ -428,8 +428,8 @@ addEventListener("scroll", () => {
 /* ---------- Pie: año, años de experiencia y hora local ---------- */
 $("#anio").textContent = new Date().getFullYear();
 $("#anios-exp").textContent = new Date().getFullYear() - 2009;
-$("#stat-anios").dataset.count = new Date().getFullYear() - 2009;
-$("#stat-proyectos").dataset.count = piezas;
+$("#stat-anios").textContent = new Date().getFullYear() - 2009;
+$("#stat-proyectos").textContent = piezas;
 function reloj() {
   const h = new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit" }).format(new Date());
   $("#reloj").textContent = `Concepción ${h}`;
