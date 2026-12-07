@@ -404,7 +404,10 @@ figcaption .col { display: none; color: var(--accent); }
 .lede { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.4; max-width: 34ch; margin-top: 1.75rem; }
 .lede b { font-weight: 700; }
 .skills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
-.skills li { border: 1px solid var(--line); padding: .5rem .75rem; }
+.skills a { display: block; border: 1px solid var(--line); padding: .5rem .75rem; transition: border-color .2s, color .2s; }
+.skills a::after { content: " ↓"; opacity: 0; transition: opacity .2s; }
+.skills a:hover, .skills a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.skills a:hover::after, .skills a:focus-visible::after { opacity: 1; }
 
 .hero-fig { width: 100%; justify-self: stretch; align-self: center; }
 .reel {
@@ -575,3 +578,10 @@ figcaption .col { display: none; color: var(--accent); }
 .experiencia li { grid-template-columns: 7.5rem minmax(0, 1fr) auto; }
 .formacion li b small { display: block; font-weight: 400; font-size: 1rem; line-height: 1.5; color: var(--muted); margin-top: .25rem; max-width: 60ch; }
 @media (max-width: 600px) { .experiencia li { grid-template-columns: 1fr; gap: .25rem; } .experiencia li span:last-child { grid-column: 1; } }
+
+/* Zona táctil mínima de 44 px en pantallas táctiles, sin cambiar el aspecto */
+@media (pointer: coarse) {
+  .link-u, .copy, .footer a { position: relative; }
+  .link-u::before, .copy::before, .footer a::before { content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: 44px; transform: translateY(-50%); }
+  .skills a { min-height: 44px; display: flex; align-items: center; }
+}

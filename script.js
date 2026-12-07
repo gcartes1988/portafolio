@@ -184,6 +184,12 @@ cats.forEach((c) => {
   filtros.appendChild(b);
 });
 filtrar("Todos");
+// Etiquetas del inicio: llevan a Trabajo con esa categoría ya filtrada
+document.querySelectorAll("[data-filtro]").forEach((a) => a.addEventListener("click", () => {
+  filtrar(a.dataset.filtro);
+  const activo = $("button.active", filtros);
+  if (activo) filtros.scrollLeft = activo.offsetLeft - filtros.offsetLeft - 16;
+}));
 verMas.addEventListener("click", () => {
   desplegado = !desplegado;
   const primeraExtra = desplegado && $("#indice li.extra");
