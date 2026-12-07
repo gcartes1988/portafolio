@@ -172,7 +172,7 @@ PROYECTOS.forEach((serie, i) => {
 
   let cuerpo = `${migas(items)}
     <article class="page-narrow" style="padding:0">
-      <p class="page-kicker mono">■ ${esc(serie.categoria)} · ${esc(serie.tipo)}</p>
+      <p class="page-kicker mono">■ ${esc(serie.categoria === "Digital" ? "Web y redes" : serie.categoria)} · ${esc(serie.tipo)}</p>
       <h1 class="sheet-title">${esc(serie.titulo)}</h1>`;
   if (!serie.ediciones) {
     cuerpo += `

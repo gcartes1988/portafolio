@@ -434,6 +434,8 @@ figcaption .col { display: none; color: var(--accent); }
 .reel-dots { margin-left: auto; display: flex; gap: .25rem; }
 .reel-dots i { width: 18px; height: 3px; background: var(--line); transition: background .3s; }
 .reel-dots i.on { background: var(--accent); }
+.reel-pause { font-size: .625rem; line-height: 1; color: var(--muted); padding: .375rem .5rem; border: 1px solid var(--line); }
+.reel-pause:hover, .reel-pause[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
 
 .hero-bottom { align-items: center; }
 .trust p { color: var(--muted); margin-bottom: .5rem; }
@@ -589,6 +591,11 @@ figcaption .col { display: none; color: var(--accent); }
   .link-u, .copy, .footer a { position: relative; }
   .link-u::before, .copy::before, .footer a::before { content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: 44px; transform: translateY(-50%); }
   .skills a { min-height: 44px; display: flex; align-items: center; }
+  /* objetivos táctiles de 44 px sin cambiar el aspecto */
+  .theme, .menu-btn, .reel-pause { position: relative; }
+  .theme::after, .menu-btn::after, .reel-pause::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+  .tabs button { min-height: 44px; }
+  .pick label { display: inline-flex; min-height: 44px; align-items: center; }
 }
 
 /* =========================================================
@@ -667,3 +674,6 @@ h2.label { font-weight: 400; }
 }
 @media (max-width: 520px) { .etapas { grid-template-columns: 1fr; } }
 .stats { grid-template-columns: repeat(2, minmax(0, 16rem)); }
+
+/* Formulario: qué pasa después de enviar */
+.form-nota { font-size: .875rem; color: var(--muted); margin-top: .75rem; }

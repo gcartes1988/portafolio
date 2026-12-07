@@ -6,6 +6,8 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 /* ---------- Utilidades ---------- */
 const slug = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const thumb = (src) => src.replace(/portada\.jpg$/, "portada-800.jpg");
+const ETIQUETA = { Digital: "Web y redes" }; // nombre visible = nombre del servicio
+const etiqueta = (c) => ETIQUETA[c] || c;
 const webp = (src) => src.replace(/\.jpg$/, ".webp"); // cada JPG tiene su versión WebP (más liviana)
 const pagina = (p) => `/proyectos/${slug(p.serie || p.titulo)}/`; // página propia de cada proyecto
 
@@ -116,7 +118,17 @@ function reelShow(k) {
   $("#reel-t").textContent = `${p.titulo} — ${p.cliente}`;
   reel.setAttribute("aria-label", `Ver proyecto: ${p.titulo}`);
 }
-function reelPlay() { if (!reduce && dest.length > 1) { clearInterval(reelT); reelT = setInterval(() => reelShow(reelI + 1), 3800); } }
+const reelPausa = $("#reel-pause");
+let reelPausado = false;
+if (reduce || dest.length < 2) reelPausa.hidden = true; // sin rotación automática no hace falta
+reelPausa.addEventListener("click", () => {
+  reelPausado = !reelPausado;
+  reelPausa.setAttribute("aria-pressed", reelPausado);
+  reelPausa.setAttribute("aria-label", reelPausado ? "Reanudar la vitrina" : "Pausar la vitrina");
+  reelPausa.firstElementChild.textContent = reelPausado ? "▶" : "❚❚";
+  reelPausado ? clearInterval(reelT) : reelPlay();
+});
+function reelPlay() { if (!reduce && !reelPausado && dest.length > 1) { clearInterval(reelT); reelT = setInterval(() => reelShow(reelI + 1), 3800); } }
 reelShow(0); reelPlay();
 reel.addEventListener("click", () => abrir(dest[reelI][1]));
 reel.addEventListener("mouseenter", () => clearInterval(reelT));
@@ -134,7 +146,7 @@ PROYECTOS.forEach((p, i) => {
     b.href = pagina(p);
     b.className = "feat reveal"; b.dataset.cat = p.categoria; b.dataset.cursor = "Ver";
     b.innerHTML = `
-      <div class="feat-media"><span class="feat-tag mono">■ ${p.categoria} · ${p.tipo}</span>${visual(p)}</div>
+      <div class="feat-media"><span class="feat-tag mono">■ ${etiqueta(p.categoria)} · ${p.tipo}</span>${visual(p)}</div>
       <div class="feat-foot"><div><h3>${p.titulo}</h3><p class="mono">${p.cliente} · ${p.anio}</p></div><span class="arrow" aria-hidden="true">→</span></div>`;
     b.addEventListener("click", (e) => fichaRapida(e, i));
     destacados.appendChild(b);
@@ -187,7 +199,7 @@ cats.forEach((c) => {
   const n = c === "Todos" ? PROYECTOS.length : PROYECTOS.filter((p) => p.categoria === c).length;
   const b = document.createElement("button");
   b.type = "button"; b.dataset.cat = c;
-  b.innerHTML = `${c}<sup aria-hidden="true">${n}</sup>`;
+  b.innerHTML = `${etiqueta(c)}<sup aria-hidden="true">${n}</sup>`;
   b.addEventListener("click", () => filtrar(c));
   filtros.appendChild(b);
 });
@@ -385,7 +397,7 @@ form.addEventListener("submit", async (e) => {
     form.classList.add("sent");
     estado.innerHTML = "<b>¡Mensaje enviado!</b> Te respondo en menos de 48 horas.";
   } catch (err) {
-    estado.innerHTML = 'No se pudo enviar. Escríbeme directo a <a href="mailto:gustavocartes@gmail.com">gustavocartes@gmail.com</a>.';
+    estado.innerHTML = 'No se pudo enviar. Escríbeme directo a <a href="mailto:gustavocartes@gmail.com">gustavocartes@gmail.com</a> o por <a href="https://wa.me/56965783741" target="_blank" rel="noopener">WhatsApp</a>.';
   } finally {
     enviar.disabled = false; $(".btn-txt", enviar).textContent = "Enviar mensaje";
   }

@@ -113,7 +113,7 @@
       <!-- Vitrina: rota los proyectos destacados. Para usar tu foto aquí, ver README -->
       <figure class="hero-fig">
         <button class="reel" id="reel" type="button" data-cursor="Ver" aria-describedby="reel-cap"></button>
-        <figcaption id="reel-cap"><span class="mono" id="reel-n">Fig. 01</span><span id="reel-t"></span><span class="reel-dots" id="reel-dots" aria-hidden="true"></span></figcaption>
+        <figcaption id="reel-cap"><span class="mono" id="reel-n">Fig. 01</span><span id="reel-t"></span><span class="reel-dots" id="reel-dots" aria-hidden="true"></span><button type="button" class="reel-pause" id="reel-pause" aria-pressed="false" aria-label="Pausar la vitrina"><span aria-hidden="true">❚❚</span></button></figcaption>
       </figure>
 
       <div class="hero-bottom">
@@ -199,7 +199,7 @@
         <details>
           <summary><span class="acc-n mono">05</span><h3>Dashboards y automatización</h3><i></i></summary>
           <div class="acc-body">
-            <p>Dashboards, sistemas de seguimiento y reportes automáticos; conexión entre plataformas por API (como Meta) y flujos con n8n que eliminan el trabajo repetitivo, con servicios de IA donde aportan, como el asistente EcoGuía. También asesoría en proyectos digitales.</p>
+            <p>Dashboards, sistemas de seguimiento y reportes automáticos; conexión entre plataformas por API (como Meta) y flujos automáticos (con n8n) que eliminan el trabajo repetitivo, con servicios de IA donde aportan, como el asistente EcoGuía. También asesoría en proyectos digitales.</p>
             <ul class="chips"><li>Dashboards</li><li>Automatización con n8n</li><li>APIs e integraciones</li><li>Reportes automáticos</li><li>PHP · MySQL</li><li>Consultoría digital</li></ul>
             <p class="mono small">Ej: Control financiero · Panel de redes sociales · EcoGuía (Red de Parques)</p>
             <a href="/servicios/dashboards-automatizacion/" class="link-u acc-link">Dashboards y automatización →</a>
@@ -279,7 +279,7 @@
 
       <div class="contact-grid">
         <div class="contact-info">
-          <p class="intro">Si tienes un proyecto en mente, escríbeme y lo conversamos. Respondo en menos de 48 horas. Trabajo presencial en Concepción y remoto en todo Chile y Latinoamérica.</p>
+          <p class="intro">Si tienes un proyecto en mente, escríbeme y lo conversamos. Trabajo presencial en Concepción y remoto en todo Chile y Latinoamérica.</p>
           <ul class="links mono">
             <li class="mail-row"><a href="mailto:gustavocartes@gmail.com">gustavocartes@gmail.com <span>↗</span></a><button type="button" class="copy" id="copiar" data-mail="gustavocartes@gmail.com">Copiar</button></li>
             <li><a href="https://wa.me/56965783741" target="_blank" rel="noopener">WhatsApp · +56 9 6578 3741 <span>↗</span></a></li>
@@ -294,11 +294,12 @@
 
           <fieldset class="pick">
             <legend class="mono">¿Qué necesitas?</legend>
-            <label><input type="checkbox" name="servicio" value="Editorial / memoria" /><span>Editorial / memoria</span></label>
-            <label><input type="checkbox" name="servicio" value="Sitio web" /><span>Sitio web</span></label>
-            <label><input type="checkbox" name="servicio" value="Kit para redes" /><span>Kit para redes</span></label>
-            <label><input type="checkbox" name="servicio" value="Dashboard" /><span>Dashboard</span></label>
-            <label><input type="checkbox" name="servicio" value="Automatización n8n" /><span>Automatización n8n</span></label>
+            <label><input type="checkbox" name="servicio" value="Libros y publicaciones" /><span>Libros y publicaciones</span></label>
+            <label><input type="checkbox" name="servicio" value="Memorias anuales" /><span>Memorias anuales</span></label>
+            <label><input type="checkbox" name="servicio" value="Planes e informes" /><span>Planes e informes</span></label>
+            <label><input type="checkbox" name="servicio" value="Web y redes" /><span>Web y redes</span></label>
+            <label><input type="checkbox" name="servicio" value="Dashboards y automatización" /><span>Dashboards y automatización</span></label>
+            <label><input type="checkbox" name="servicio" value="Fotografía y video" /><span>Fotografía y video</span></label>
             <label><input type="checkbox" name="servicio" value="Otro" /><span>Otro</span></label>
           </fieldset>
 
@@ -308,6 +309,7 @@
           </div>
           <label class="field"><span class="mono">Cuéntame del proyecto <small>(qué necesitas, plazo aproximado)</small></span><textarea name="mensaje" rows="4" required></textarea><em class="err">Cuéntame brevemente qué necesitas</em></label>
           <button type="submit" class="btn btn-light" id="enviar"><span class="btn-ico">→</span><span class="btn-txt">Enviar mensaje</span></button>
+          <p class="form-nota">Te respondo en menos de 48 horas con preguntas o una propuesta.</p>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>

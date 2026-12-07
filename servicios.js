@@ -78,7 +78,7 @@ const SERVICIOS = [
     nombre: "Dashboards y automatización",
     title: "Dashboards y automatización con n8n y API · Concepción, Chile",
     description:
-      "Dashboards, reportes automáticos e integraciones por API (Meta, Nubox, Google) con flujos n8n que eliminan el trabajo repetitivo. Concepción y todo Chile.",
+      "Dashboards, reportes automáticos e integraciones por API (Meta, Nubox, Google) con flujos automáticos (n8n) que eliminan el trabajo repetitivo. Concepción y todo Chile.",
     h1: "Dashboards y automatización",
     lede: "Datos reunidos en un solo lugar, reportes que se arman solos y flujos que eliminan el trabajo repetitivo, diseñados para quien los usa todos los días.",
     incluye: [
