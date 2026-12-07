@@ -678,12 +678,35 @@ h2.label { font-weight: 400; }
 .pager a:last-child { text-align: right; }
 .acc-body p + p { margin-top: .75rem; }
 
-/* Sección Proceso de trabajo */
+/* Sección Cómo trabajo */
 .proceso { padding: 7rem var(--pad) 3rem; }
 .proc-lema { font-family: var(--mono); color: var(--accent); margin-top: 1.5rem; }
 .proceso .ia-intro { margin-top: 1rem; }
 .proceso .label { color: var(--muted); font-weight: 400; margin-bottom: 1rem; }
+.proc-h3 { margin-top: 4rem; }
+.proc-metodos > li { display: flex; flex-direction: column; }
 .proc-metodos b small { display: block; font-weight: 400; font-size: .75rem; color: var(--muted); margin-top: .25rem; }
+.proc-metodos .chips { margin: .75rem 0; }
+.proc-metodos .chips li { color: var(--ink); }
+.metodo-fuente { font-size: .75rem; color: var(--muted); margin-top: auto; align-self: flex-start; border-bottom: 1px solid var(--line); }
+.metodo-fuente:hover { color: var(--accent); border-color: var(--accent); }
+.proc-nota { margin-top: 1.5rem; max-width: 62ch; line-height: 1.5; color: var(--muted); font-size: .9375rem; }
 .proc-tec { margin-top: 2.5rem; max-width: 62ch; line-height: 1.5; color: var(--muted); }
+.proc-h3 + .proc-tec { margin-top: 0; margin-bottom: 1.25rem; }
 .proc-tec .ia-k { display: block; }
+.enfoques { width: 100%; max-width: 60rem; border-collapse: collapse; border-top: 2px solid var(--ink); }
+.enfoques th, .enfoques td { text-align: left; padding: .875rem 1rem .875rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; line-height: 1.4; }
+.enfoques thead th { font-size: .75rem; font-weight: 400; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.enfoques tbody th { font-weight: 700; width: 40%; }
+.enfoques td { color: var(--muted); }
+.proc-cta { margin-top: 2.5rem; }
 .proceso + .ia { padding-top: 4rem; }
+.acc-ia { border-left: 2px solid var(--accent); padding-left: .75rem; }
+.acc-ia .mono { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: .125rem; }
+@media (max-width: 600px) {
+  .enfoques, .enfoques tbody, .enfoques tr, .enfoques th, .enfoques td { display: block; width: auto; }
+  .enfoques thead { display: none; }
+  .enfoques tr { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+  .enfoques th, .enfoques td { border: 0; padding: 0; }
+  .enfoques td { margin-top: .25rem; }
+}

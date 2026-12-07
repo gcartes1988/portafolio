@@ -9,14 +9,12 @@
    h1, lede    encabezado y bajada de la página
    incluye     lista [nombre, detalle]
    secciones   bloques extra { h2, p: [párrafos] } (admite <b>)
-   proceso     true = muestra las 7 etapas de la IA
    proyectos   títulos exactos de PROYECTOS relacionados
    ========================================================= */
 
 const SERVICIOS = [
   {
     slug: "diseno-editorial",
-    letra: "A",
     nombre: "Diseño gráfico y editorial",
     title: "Diseño editorial y memorias institucionales en Concepción, Chile",
     description:
@@ -29,6 +27,7 @@ const SERVICIOS = [
       ["Informes y documentos técnicos", "Diagnósticos, matrices, mapas y árboles de problemas que se entienden a primera vista."],
       ["Planes comunales (PLADECO, PACCC)", "Documentos municipales extensos con un sistema de color por eje, gráficos y cartografía."],
       ["Identidad visual y campañas", "Marcas, paletas, sistemas de plantillas y piezas para redes, con dirección de arte."],
+      ["Con IA, como herramienta", "Investigación y síntesis de antecedentes, exploración de referencias, edición de imágenes y revisión de consistencia."],
       ["Sellos y editoriales independientes", "Vinilos LP y EP, libros y material impreso para España, Alemania, Inglaterra, Brasil y otros países, a distancia."],
     ],
     secciones: [
@@ -51,7 +50,6 @@ const SERVICIOS = [
   },
   {
     slug: "desarrollo-web",
-    letra: "B",
     nombre: "Desarrollo web",
     title: "Diseño y desarrollo web en Concepción, Chile · WordPress",
     description:
@@ -65,6 +63,7 @@ const SERVICIOS = [
       ["Diseño UI/UX", "Interfaces claras para sitios y herramientas internas con roles de usuario."],
       ["Plataformas digitales", "Aplicaciones web con base de datos, formularios e integraciones."],
       ["Mantención", "Actualizaciones, contenido y mejoras continuas."],
+      ["Con IA, como herramienta", "Asistencia en desarrollo de código y producción de contenidos, con revisión de arquitectura, pruebas y accesibilidad."],
     ],
     secciones: [
       {
@@ -78,36 +77,7 @@ const SERVICIOS = [
     proyectos: ["Sitio web Seremi MINVU Biobío", "Red de Parques Urbanos Biobío", "Memoria Web El Conce", "Kit Redes El Conce 2026", "Control financiero"],
   },
   {
-    slug: "ia-aplicada-al-diseno",
-    letra: "C",
-    nombre: "IA aplicada al diseño",
-    title: "IA aplicada al diseño y a procesos creativos · Concepción, Chile",
-    description:
-      "Inteligencia artificial integrada al diseño, la producción y la automatización, con supervisión humana: asistentes con IA, reportes y procesos creativos más ágiles.",
-    h1: "IA aplicada al diseño",
-    lede: "Uso inteligencia artificial en todo el proceso, no para reemplazar el diseño sino para llegar más lejos con el mismo criterio. La IA acelera; la dirección, la validación y la responsabilidad final son mías.",
-    incluye: [
-      ["Investigación y análisis asistido", "Ordenar antecedentes, resumir documentos largos y comparar referentes."],
-      ["Conceptualización creativa", "Explorar más alternativas de enfoque y de texto en menos tiempo."],
-      ["Generación y edición de recursos visuales", "Bocetos, pruebas de composición y ajuste de imágenes, siempre con dirección de arte."],
-      ["Producción de contenidos", "Borradores y variantes que reviso y edito antes de publicar."],
-      ["Asistentes y reportes con IA", "Herramientas como EcoGuía, o balances semanales redactados con IA dentro de flujos n8n."],
-      ["Control de calidad", "Revisión de ortografía, consistencia y datos, con aprobación final humana."],
-    ],
-    proceso: true,
-    secciones: [
-      {
-        h2: "Lo que la IA no hace",
-        p: [
-          "No decide el concepto, no aprueba piezas y no publica sola. Todo lo que sale de una herramienta de IA pasa por mi revisión, y dejo claro qué parte de un proceso está automatizada y cuál revisa una persona.",
-        ],
-      },
-    ],
-    proyectos: ["Red de Parques Urbanos Biobío", "Panel de redes sociales", "Control financiero"],
-  },
-  {
     slug: "dashboards-automatizacion",
-    letra: "D",
     nombre: "Dashboards y automatización",
     title: "Dashboards y automatización con n8n y API · Concepción, Chile",
     description:
@@ -134,7 +104,6 @@ const SERVICIOS = [
   },
   {
     slug: "fotografia-video",
-    letra: "E",
     nombre: "Fotografía y audiovisual",
     title: "Fotografía institucional y producción audiovisual en Concepción",
     description:
@@ -152,22 +121,26 @@ const SERVICIOS = [
     secciones: [
       {
         h2: "Cómo trabajo",
-        p: ["Guion, grabación, edición, gráfica y animación pasan por las mismas manos, lo que mantiene una línea visual coherente de principio a fin."],
+        p: [
+          "Guion, grabación, edición, gráfica y animación pasan por las mismas manos, lo que mantiene una línea visual coherente de principio a fin.",
+          "Uso IA como apoyo en la edición de recursos visuales y en la organización del material; <b>el guion, la mirada y el montaje final son míos</b>.",
+        ],
       },
     ],
     proyectos: ["Reels informativos MINVU Biobío"],
   },
 ];
 
-/* Las 7 etapas de la IA (se muestran en el inicio y en /servicios/ia-aplicada-al-diseno/) */
+/* Las 8 etapas de la IA en el proceso (se muestran en el inicio, sección #ia) */
 const IA_ETAPAS = [
-  ["Investigación", "Ordenar antecedentes, resumir documentos largos y comparar referentes.", "Qué información importa, y verificarla."],
-  ["Conceptualización", "Explorar más alternativas de enfoque y de texto en menos tiempo.", "El concepto."],
-  ["Dirección de arte", "Bocetos y pruebas rápidas de composición.", "El lenguaje visual, y descartar lo genérico."],
-  ["Producción gráfica", "Edición y ajuste de imágenes, tareas repetitivas de diagramación.", "Composición, tipografía y preprensa."],
-  ["Desarrollo digital", "Escribir y revisar código.", "Arquitectura, pruebas y accesibilidad."],
-  ["Automatización", "Clasificar y resumir información dentro de flujos n8n.", "El diseño del flujo y la revisión de sus resultados."],
-  ["Control de calidad", "Revisión de ortografía, consistencia y datos.", "La aprobación final, siempre humana."],
+  ["Investigación", "Análisis y síntesis de información.", "Qué información importa, y verificarla."],
+  ["Definición", "Organización de requerimientos.", "El problema y los objetivos del proyecto."],
+  ["Ideación", "Exploración de alternativas.", "El concepto y la dirección creativa."],
+  ["Diseño", "Prototipado y recursos visuales.", "El lenguaje visual, la composición y la tipografía."],
+  ["Desarrollo", "Asistencia en programación.", "Arquitectura, pruebas y accesibilidad."],
+  ["Producción", "Automatización de tareas.", "El diseño de cada flujo y la revisión de sus resultados."],
+  ["Validación", "Apoyo en pruebas y detección de errores.", "Qué se corrige y la aprobación final, siempre humana."],
+  ["Entrega", "Documentación y generación de reportes.", "Lo que se entrega y su calidad final."],
 ];
 
 if (typeof module !== "undefined") module.exports = { SERVICIOS, IA_ETAPAS };

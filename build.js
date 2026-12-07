@@ -98,7 +98,7 @@ ${noindex ? '  <meta name="robots" content="noindex" />\n' : `  <link rel="canon
     <nav class="subnav mono" aria-label="Principal">
       <a class="opt" href="/proyectos/"${cur("/proyectos/")}>Proyectos</a>
       <a href="/servicios/"${cur("/servicios/")}>Servicios</a>
-      <a class="opt" href="/servicios/ia-aplicada-al-diseno/"${cur("/servicios/ia-aplicada-al-diseno/")}>IA aplicada</a>
+      <a class="opt" href="/#como-trabajo">Cómo trabajo</a>
       <a href="/#contacto">Contacto</a>
       <button class="theme" id="tema" aria-label="Modo oscuro" aria-pressed="true"><span class="sun">☼</span><span class="moon">☾</span></button>
     </nav>
@@ -271,7 +271,7 @@ SERVICIOS.forEach((s) => {
   const faltan = s.proyectos.filter((t) => !porTitulo[t]);
   if (faltan.length) console.warn(`⚠ ${s.slug}: proyectos no encontrados → ${faltan.join(", ")}`);
   const cuerpo = `${migas(items)}
-    <p class="page-kicker mono">■ Servicio ${s.letra}</p>
+    <p class="page-kicker mono">■ Servicio</p>
     <h1 class="page-h1">${esc(s.h1)}</h1>
     <p class="page-lede">${esc(s.lede)}</p>
     <section class="page-sec">
@@ -286,6 +286,7 @@ ${s.secciones.map((x) => `    <section class="page-sec">
       <h2 class="page-h2">${esc(x.h2)}</h2>
       ${x.p.map((t) => `<p>${t}</p>`).join("\n      ")}
     </section>`).join("\n")}
+    <p class="page-sec"><a class="link-u" href="/#como-trabajo">Cómo trabajo: metodologías e IA en el proceso →</a></p>
     <section class="page-sec">
       <h2 class="page-h2">Proyectos relacionados</h2>
       <div class="cards">${proys.map(tarjeta).join("")}</div>
@@ -308,17 +309,17 @@ ${s.secciones.map((x) => `    <section class="page-sec">
   const ruta = "/servicios/";
   const items = [["Inicio", "/"], ["Servicios", ruta]];
   const cuerpo = `${migas(items)}
-    <p class="page-kicker mono">■ Diseño + Tecnología + IA</p>
+    <p class="page-kicker mono">■ Diseño, comunicación y tecnología</p>
     <h1 class="page-h1">Servicios de diseño gráfico integral</h1>
     <p class="page-lede">Diseño, comunicación visual y soluciones digitales para instituciones, organizaciones y empresas, con inteligencia artificial integrada al proceso y criterio profesional en cada etapa.</p>
     <section class="page-sec">
       <h2 class="sr-only">Líneas de servicio</h2>
-      <ul class="incl">${SERVICIOS.map((s) => `<li><b><a class="link-u" href="/servicios/${s.slug}/">${s.letra} · ${esc(s.nombre)} →</a></b><span>${esc(s.lede)}</span></li>`).join("")}</ul>
+      <ul class="incl">${SERVICIOS.map((s) => `<li><b><a class="link-u" href="/servicios/${s.slug}/">${esc(s.nombre)} →</a></b><span>${esc(s.lede)}</span></li>`).join("")}</ul>
     </section>`;
   escribir("servicios/index.html", pagina({
     ruta, actual: ruta,
     title: "Servicios de diseño gráfico integral en Concepción, Chile — Gustavo Cartes",
-    description: "Diseño editorial, desarrollo web, IA aplicada al diseño, dashboards y automatización, fotografía y audiovisual. Presencial en Concepción y remoto en todo Chile.",
+    description: "Diseño editorial, memorias, planes e informes, desarrollo web, dashboards y automatización, fotografía y audiovisual, con IA integrada al proceso. Concepción y todo Chile.",
     cuerpo,
     ld: [{ "@type": "ItemList", name: "Servicios", itemListElement: SERVICIOS.map((s, k) => ({ "@type": "ListItem", position: k + 1, name: s.nombre, url: `${BASE}/servicios/${s.slug}/` })) }, ldMigas(items)],
   }));

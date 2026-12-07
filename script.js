@@ -77,7 +77,7 @@ function splitLetters(el) {
           frag.appendChild(s);
         });
         n.replaceWith(frag);
-      } else walk(n);
+      } else if (!n.classList.contains("sr-only")) walk(n); // el texto para lectores de pantalla no se divide
     });
   };
   walk(el);
@@ -392,7 +392,7 @@ form.addEventListener("submit", async (e) => {
 });
 
 /* ---------- Aparición, contadores y CTA fijo ---------- */
-$$(".work-head, .acc details, .manifesto, .stats, .contact-grid, .services-intro, .proc-metodos").forEach((el) => el.classList.add("reveal"));
+$$(".work-head, .acc details, .manifesto, .stats, .contact-grid, .services-intro").forEach((el) => el.classList.add("reveal"));
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
