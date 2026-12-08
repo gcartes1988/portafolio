@@ -7,6 +7,7 @@
    COLORES Y TIPOGRAFÍA — cambia aquí la identidad completa
    ========================================================= */
 :root {
+  --radio: 16px;            /* esquinas redondeadas de imágenes y vitrinas */
   --accent: #B93A0A;        /* naranjo profundo para el modo claro (4,8:1 sobre el fondo) */
   --accent-ink: #FFFFFF;    /* texto sobre el acento */
   --bg: #ECECE8;
@@ -665,3 +666,7 @@ h2.label { font-weight: 400; }
 
 /* Formulario: qué pasa después de enviar */
 .form-nota { font-size: .875rem; color: var(--muted); margin-top: .75rem; }
+
+/* Esquinas redondeadas en imágenes y contenedores visuales */
+.reel, .feat-media, .card-img, .preview, .me img,
+.sheet-cover > *, .sheet-media > * { border-radius: var(--radio); overflow: hidden; }
