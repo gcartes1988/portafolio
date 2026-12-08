@@ -90,7 +90,7 @@ const PROYECTOS = [
   {
     titulo: "Reels informativos MINVU Biobío",
     categoria: "Video",
-    tipo: "Serie · 5 reels",
+    tipo: "Serie · 6 reels",
     cliente: "Seremi MINVU Biobío",
     formato: "Video vertical 9:16",
     anio: 2026,
@@ -139,6 +139,21 @@ const PROYECTOS = [
         color: "#2B2F33",
         descripcion:
           "«Quidico: mujeres que mantienen viva su identidad». Historia de la primera Red de Mujeres Artesanas de Quidico, impulsada por el Programa para Pequeñas Localidades: testimonios con subtítulos, detalle de tejidos y artesanías, y el paisaje de la costa de Arauco. Parte de la serie #HistoriasDelBiobío.",
+        tecnologias: "Grabación en terreno · Entrevistas · Edición y subtitulado",
+      },
+      {
+        titulo: "Reel Taller de Alfabetización Digital",
+        etiqueta: "Alfabetización digital",
+        tipo: "Testimonios",
+        formato: "Reel · 52 s",
+        anio: 2026,
+        imagen: "img/reels/alfabetizacion-portada.jpg",
+        galeria: ["img/reels/alfabetizacion-01.jpg"],
+        video: "img/reels/alfabetizacion-clip.mp4",
+        enlace: "https://www.instagram.com/reel/De6-JxmBfaE/",
+        color: "#23206B",
+        descripcion:
+          "«Ahora lo puedo hacer todo yo sola». Gema y Marta, vecinas de Pedro del Río Zañartu, cuentan cómo aprendieron a usar WhatsApp, Google Lens y otras herramientas digitales por su cuenta en el Taller de Alfabetización Digital, parte del Programa de Capacitación en Sostenibilidad Urbana que el MINVU desarrolla con vecinos y vecinas de Ribera Norte, en Concepción.",
         tecnologias: "Grabación en terreno · Entrevistas · Edición y subtitulado",
       },
       {
