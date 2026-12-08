@@ -433,7 +433,6 @@ addEventListener("scroll", () => {
 
 /* ---------- Pie: año, años de experiencia y hora local ---------- */
 $("#anio").textContent = new Date().getFullYear();
-$("#anios-exp").textContent = new Date().getFullYear() - 2009;
 $("#stat-anios").textContent = new Date().getFullYear() - 2009;
 $("#stat-proyectos").textContent = piezas;
 function reloj() {
