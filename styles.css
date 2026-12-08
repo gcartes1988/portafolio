@@ -281,7 +281,6 @@ figcaption .col { display: none; color: var(--accent); }
 .contact { padding: 6rem var(--pad) 1.5rem; overflow: hidden; }
 .mega { font-size: clamp(5rem, 22vw, 21rem); margin-bottom: 3rem; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem 5rem; }
-.contact-info .intro { color: #CFCFC8; margin-bottom: 2rem; }
 .links { list-style: none; }
 .links li { border-top: 1px solid var(--line); }
 .links li:last-child { border-bottom: 1px solid var(--line); }
@@ -670,3 +669,17 @@ h2.label { font-weight: 400; }
 /* Esquinas redondeadas en imágenes y contenedores visuales */
 .reel, .feat-media, .card-img, .preview, .me img,
 .sheet-cover > *, .sheet-media > * { border-radius: var(--radio); overflow: hidden; }
+
+/* Palabras destacadas en titulares */
+.mark { font-style: italic; color: var(--accent-ink); background: var(--accent); padding: 0 .18em; margin: 0 -.04em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Enlaces a servicios dentro de la presentación */
+.lede a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .18em; transition: color .2s; }
+.lede a:hover { color: var(--accent); }
+
+/* Franja de cierre en color antes del contacto */
+.contact { padding-top: 1.5rem; }
+.cierre { background: var(--accent); color: var(--accent-ink); margin: 4.5rem 0 4rem; padding: 3rem clamp(1.25rem, 4vw, 3.5rem) 3rem; border-radius: var(--radio); }
+.cierre .mega { margin-bottom: 1rem; color: inherit; font-size: clamp(4rem, 19vw, 19rem); }
+.cierre .mega .accent { color: inherit; }
+.cierre .intro { color: inherit; margin: 0; max-width: 40ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 500; }
