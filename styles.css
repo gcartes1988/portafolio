@@ -646,13 +646,14 @@ h2.label { font-weight: 400; }
 
 /* Sección Cómo trabajo */
 .proceso { padding: 7rem var(--pad) 6rem; }
-.etapas { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 2rem; margin-top: 3rem; border-top: 2px solid var(--ink); counter-reset: none; }
+.etapas { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 1.75rem; margin-top: 3rem; border-top: 2px solid var(--ink); counter-reset: none; }
 .etapas li { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
 .etapas .mono { color: var(--accent); }
 .etapas h3 { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 62, "opsz" 12; font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1; margin: .75rem 0 .5rem; }
 .etapas p { color: var(--muted); line-height: 1.45; }
 .proc-txt { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; margin-top: 2.5rem; }
 .proc-txt p { line-height: 1.55; color: var(--muted); max-width: 62ch; }
+@media (max-width: 1100px) { .etapas { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) {
   .etapas { grid-template-columns: 1fr 1fr; }
   .proc-txt { grid-template-columns: 1fr; }
