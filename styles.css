@@ -149,7 +149,6 @@ figcaption .col { display: none; color: var(--accent); }
 .hero-fig:hover .bn { display: none; }
 .hero-fig:hover .col { display: inline; }
 
-.hero-bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 2rem; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
 .intro { max-width: 42ch; font-size: 1.25rem; }
 .ctas { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
 
@@ -357,7 +356,6 @@ figcaption .col { display: none; color: var(--accent); }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 5.5rem; }
   .hero-fig { max-width: 320px; }
-  .hero-bottom { flex-direction: column; align-items: flex-start; }
   .featured { grid-template-columns: 1fr; }
   .services, .contact-grid { grid-template-columns: 1fr; }
   .services-intro { position: static; }
@@ -432,10 +430,6 @@ figcaption .col { display: none; color: var(--accent); }
 .reel-pause { font-size: .625rem; line-height: 1; color: var(--muted); padding: .375rem .5rem; border: 1px solid var(--line); }
 .reel-pause:hover, .reel-pause[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
 
-.hero-bottom { align-items: center; }
-.trust p { color: var(--muted); margin-bottom: .5rem; }
-.trust ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-weight: 600; font-size: 1rem; }
-.trust li:not(:last-child)::after { content: "·"; margin-left: 1rem; color: var(--muted); }
 .hero-fig figcaption .mono { white-space: nowrap; }
 
 /* ---------- Índice ---------- */
@@ -484,7 +478,6 @@ figcaption .col { display: none; color: var(--accent); }
 @media (max-width: 900px) {
   .hero { padding-top: 5.5rem; }
   .hero-fig { max-width: none; }
-  .hero-bottom { align-items: flex-start; }
   .me { float: none; width: 60%; margin: 0 0 2rem; }
 }
 
@@ -668,7 +661,7 @@ h2.label { font-weight: 400; }
 
 /* Encabezado: llamados a la acción bajo la descripción */
 .hero-type .ctas { margin-top: 2rem; }
-.hero-bottom { justify-content: flex-start; }
+@media (max-width: 900px) { .hero-type .ctas { flex-direction: column; align-items: center; text-align: center; } }
 
 /* Formulario: qué pasa después de enviar */
 .form-nota { font-size: .875rem; color: var(--muted); margin-top: .75rem; }
