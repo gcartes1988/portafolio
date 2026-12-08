@@ -312,11 +312,11 @@ figcaption .col { display: none; color: var(--accent); }
 
 /* ---------- CTA FIJO ---------- */
 .sticky-cta {
-  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50;
+  position: fixed; right: 1.25rem; bottom: calc(1.25rem + 50px + env(safe-area-inset-bottom, 0px)); z-index: 50;
   display: flex; align-items: center; gap: .25rem;
   background: var(--accent); color: var(--accent-ink); padding: .3rem .3rem .3rem .3rem; border-radius: 999px; box-shadow: 0 6px 24px rgba(0,0,0,.25);
   font-family: var(--mono); font-variation-settings: "wdth" 87.5; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em;
-  transform: translateY(160%); transition: transform .5s var(--ease);
+  transform: translateY(calc(100% + 120px)); transition: transform .5s var(--ease);
 }
 .sticky-cta.show { transform: none; }
 .sticky-cta > span:first-child { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent-ink); color: var(--accent); }
