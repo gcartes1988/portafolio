@@ -703,3 +703,5 @@ h2.label { font-weight: 400; }
   .cta-largo { display: none; }
 }
 .dark .sec-num b { color: #FF6A3D; }
+.services-intro p.lema { color: var(--dark-ink); font-size: clamp(1.2rem, 1.6vw, 1.4rem); font-weight: 700; line-height: 1.25; max-width: 24ch; }
+.services-intro p + p:not(.lema) { margin-top: 1.1rem; }
