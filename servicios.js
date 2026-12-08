@@ -101,11 +101,11 @@ const SERVICIOS = [
   },
   {
     slug: "fotografia-video",
-    nombre: "Fotografía y audiovisual",
+    nombre: "Fotografía y video",
     title: "Fotografía institucional y producción audiovisual en Concepción",
     description:
       "Fotografía institucional, reels, video corto 4K, tomas con dron, mapas y datos animados y mini documentales. Grabación, edición y postproducción en el Biobío.",
-    h1: "Fotografía y audiovisual",
+    h1: "Fotografía y video",
     lede: "Fotografía y video para explicar información pública y contar historias: de la grabación en terreno a la edición, la gráfica animada y el subtitulado.",
     incluye: [
       ["Fotografía institucional", "Cobertura periodística, retratos y fotografía del territorio."],

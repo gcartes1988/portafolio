@@ -309,7 +309,7 @@ ${s.secciones.map((x) => `    <section class="page-sec">
   escribir("servicios/index.html", pagina({
     ruta, actual: ruta,
     title: "Servicios de diseño gráfico integral en Concepción, Chile — Gustavo Cartes",
-    description: "Diseño editorial, memorias, planes e informes, desarrollo web, dashboards y automatización, fotografía y audiovisual. Presencial en Concepción y remoto en todo Chile.",
+    description: "Diseño editorial, memorias, planes e informes, desarrollo web, dashboards y automatización, fotografía y video. Presencial en Concepción y remoto en todo Chile.",
     cuerpo,
     ld: [{ "@type": "ItemList", name: "Servicios", itemListElement: SERVICIOS.map((s, k) => ({ "@type": "ListItem", position: k + 1, name: s.nombre, url: `${BASE}/servicios/${s.slug}/` })) }, ldMigas(items)],
   }));

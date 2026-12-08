@@ -146,7 +146,7 @@ PROYECTOS.forEach((p, i) => {
     b.href = pagina(p);
     b.className = "feat reveal"; b.dataset.cat = p.categoria; b.dataset.cursor = "Ver";
     b.innerHTML = `
-      <div class="feat-media"><span class="feat-tag mono">■ ${etiqueta(p.categoria)} · ${p.tipo}</span>${visual(p)}</div>
+      <div class="feat-media"><span class="feat-tag mono">■ ${etiqueta(p.categoria)}<span class="feat-tipo"> · ${p.tipo}</span></span>${visual(p)}</div>
       <div class="feat-foot"><div><h3>${p.titulo}</h3><p class="mono">${p.cliente} · ${p.anio}</p></div><span class="arrow" aria-hidden="true">→</span></div>`;
     b.addEventListener("click", (e) => fichaRapida(e, i));
     destacados.appendChild(b);
