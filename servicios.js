@@ -110,7 +110,7 @@ const SERVICIOS = [
     incluye: [
       ["Fotografía institucional", "Cobertura periodística, retratos y fotografía del territorio."],
       ["Reels y video corto", "Formato vertical para redes, con cámara estabilizada 4K."],
-      ["Tomas aéreas con dron", "Registro del territorio, de obras y de espacios públicos."],
+      ["Tomas aéreas con dron", "Registro del territorio, de obras y de espacios públicos, con formación como piloto profesional de drones."],
       ["Mapas y datos animados", "Información pública explicada con cartografía y gráficos en movimiento."],
       ["Mini documentales", "Entrevistas y testimonios con subtítulos."],
       ["Edición y postproducción", "Montaje, color, gráfica y subtitulado."],
