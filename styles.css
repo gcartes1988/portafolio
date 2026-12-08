@@ -706,3 +706,8 @@ h2.label { font-weight: 400; }
 .dark .sec-num b { color: #FF6A3D; }
 .services-intro p.lema { color: var(--dark-ink); font-size: clamp(1.2rem, 1.6vw, 1.4rem); font-weight: 700; line-height: 1.25; max-width: 24ch; }
 .services-intro p + p:not(.lema) { margin-top: 1.1rem; }
+
+/* Fragmento de video de los reels */
+.reel-video { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2.5rem) 1rem 1rem; border-radius: var(--radio); display: grid; justify-items: center; gap: .75rem; }
+.reel-video video { display: block; height: min(70vh, 640px); width: auto; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.reel-video figcaption { color: rgba(255,255,255,.7); font-size: .7rem; }

@@ -156,8 +156,14 @@ function enlaces(p) {
 function datos(p) {
   return `<dl class="sheet-data mono">${[["Cliente", p.cliente], ["Pieza", p.tipo], ["Formato", p.formato], ["Año", p.anio]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v || "—")}</dd></div>`).join("")}</dl>`;
 }
+function video(p) {
+  return `<figure class="reel-video" style="background:${p.color}"><video src="/${p.video}" poster="/${p.video.replace(/\.mp4$/, "-poster.webp")}" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Fragmento animado de ${p.titulo}"></video><figcaption class="mono">Fragmento · sin sonido</figcaption></figure>`;
+}
+function portadaOVideo(p, opts) {
+  return p.video ? video(p) : `<div class="sheet-cover">${img(p, opts)}</div>`;
+}
 function galeria(p) {
-  const g = p.galeria || [];
+  const g = p.video && p.imagen ? [p.imagen, ...(p.galeria || [])] : p.galeria || [];
   if (!g.length) return "";
   return `<div class="sheet-media">${g.map((src, k) => `<img src="${webp(src)}" alt="${esc(`${p.titulo} (${p.tipo}): imagen ${k + 1} de ${g.length}`)}" width="1600" height="1200" loading="lazy" decoding="async" />`).join("")}</div>`;
 }
@@ -192,7 +198,7 @@ PROYECTOS.forEach((serie, i) => {
       <section class="ed" id="${slug(e.etiqueta)}">
         <h2 class="page-h2">${esc(e.titulo)}</h2>
         ${datos(p)}
-        <div class="sheet-cover">${img(p, { sizes: "(max-width: 960px) 100vw, 960px", eager: k === 0 })}</div>
+        ${portadaOVideo(p, { sizes: "(max-width: 960px) 100vw, 960px", eager: k === 0 })}
         <p class="sheet-desc">${esc(p.descripcion)}</p>
         ${e.problema || e.solucion || e.tecnologias || e.nota ? bloqueCaso({ ...e }) : ""}
         ${enlaces(e)}

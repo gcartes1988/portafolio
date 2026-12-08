@@ -105,6 +105,7 @@ const PROYECTOS = [
         anio: 2026,
         imagen: "img/reels/esmeralda-portada.jpg",
         galeria: ["img/reels/esmeralda-01.jpg"],
+        video: "img/reels/esmeralda-clip.mp4",
         enlace: "https://www.instagram.com/p/DgNaL4HzhV8/",
         color: "#0E1A33",
         descripcion:
@@ -119,6 +120,7 @@ const PROYECTOS = [
         anio: 2026,
         imagen: "img/reels/ciclovias-portada.jpg",
         galeria: ["img/reels/ciclovias-01.jpg"],
+        video: "img/reels/ciclovias-clip.mp4",
         enlace: "https://www.instagram.com/p/DfCm2cezAZn/",
         color: "#1460BF",
         descripcion:
@@ -147,6 +149,7 @@ const PROYECTOS = [
         anio: 2026,
         imagen: "img/reels/bloqus-portada.jpg",
         galeria: ["img/reels/bloqus-01.jpg", "img/reels/madera-portada.jpg", "img/reels/madera-01.jpg"],
+        video: "img/reels/bloqus-clip.mp4",
         enlace: "https://www.instagram.com/p/DgQZy_phBzq/",
         enlaceTexto: "Reel 1: el proyecto",
         enlace2: "https://www.instagram.com/p/DgdRljSBdv9/",

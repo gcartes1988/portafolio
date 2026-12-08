@@ -8,6 +8,11 @@ const slug = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().rep
 const thumb = (src) => src.replace(/portada\.jpg$/, "portada-800.jpg");
 const ETIQUETA = { Digital: "Web y redes" }; // nombre visible = nombre del servicio
 const etiqueta = (c) => ETIQUETA[c] || c;
+// Videos en bucle: con "reducir movimiento" no se reproducen solos y muestran controles
+const sinMovimiento = (root = document) => {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  root.querySelectorAll("video[autoplay]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+};
 const webp = (src) => src.replace(/\.jpg$/, ".webp"); // cada JPG tiene su versión WebP (más liviana)
 const pagina = (p) => `/proyectos/${slug(p.serie || p.titulo)}/`; // página propia de cada proyecto
 
@@ -274,9 +279,11 @@ function abrir(i, { historial = "push", ed = 0 } = {}) {
   link2.hidden = !p.enlace2;
   if (p.enlace2) { link2.href = p.enlace2; link2.lastChild.textContent = p.enlace2Texto || "Ver en Instagram"; }
   $("#m-page").href = pagina(serie);
-  $("#m-cover").innerHTML = visual(p, { sizes: "(max-width: 960px) 100vw, 900px", eager: true });
-  const nG = (p.galeria || []).length;
-  $("#m-media").innerHTML = (p.galeria || []).map((src, k) => `<img src="${webp(src)}" alt="${p.titulo} (${p.tipo}): imagen ${k + 1} de ${nG}" width="1600" height="1200" loading="lazy" decoding="async" />`).join("");
+  $("#m-cover").innerHTML = p.video ? `<figure class="reel-video" style="background:${p.color}"><video src="/${p.video}" poster="/${p.video.replace(/\.mp4$/, "-poster.webp")}" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Fragmento animado de ${p.titulo}"></video><figcaption class="mono">Fragmento · sin sonido</figcaption></figure>` : visual(p, { sizes: "(max-width: 960px) 100vw, 900px", eager: true });
+  const gal = p.video && p.imagen ? [p.imagen, ...(p.galeria || [])] : p.galeria || [];
+  const nG = gal.length;
+  sinMovimiento($("#m-cover"));
+  $("#m-media").innerHTML = gal.map((src, k) => `<img src="${webp(src)}" alt="${p.titulo} (${p.tipo}): imagen ${k + 1} de ${nG}" width="1600" height="1200" loading="lazy" decoding="async" />`).join("");
   const prev = PROYECTOS[(actual - 1 + PROYECTOS.length) % PROYECTOS.length], next = PROYECTOS[(actual + 1) % PROYECTOS.length];
   $("#m-prev").innerHTML = `← <span>${prev.titulo}</span>`;
   $("#m-next").innerHTML = `<span>${next.titulo}</span> →`;
