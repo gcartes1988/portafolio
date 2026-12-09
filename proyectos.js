@@ -135,6 +135,7 @@ const PROYECTOS = [
         anio: 2026,
         imagen: "img/reels/quidico-portada.jpg",
         galeria: ["img/reels/quidico-01.jpg"],
+        video: "img/reels/quidico-clip.mp4",
         enlace: "https://www.instagram.com/p/Db9L9ELiVKF/",
         color: "#2B2F33",
         descripcion:
