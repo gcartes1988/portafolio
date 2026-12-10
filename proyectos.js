@@ -217,7 +217,7 @@ const PROYECTOS = [
       "Un panel que reúne las métricas mediante la API de Meta y guarda el historial desde abril para ver tendencias. Filtra por cuenta, período y plataforma; muestra alcance semanal, publicaciones destacadas, el mejor día y horario para publicar y el estado de cada cuenta. Además sigue los hashtags de campañas, rankea barrios y localidades por cobertura, compara con cuentas de referencia y redacta con IA un balance semanal.",
     rol: "Proyecto institucional. Diseño y desarrollo completos, desde la integración de datos hasta los reportes.",
     tecnologias: "Meta Graph API · PHP · MySQL · n8n · Gemini",
-    nota: "Herramienta interna: capturas reales del panel con cifras cambiadas y cuentas renombradas.",
+    nota: "Herramienta interna: capturas reales del panel con las cuentas renombradas.",
   },
   {
     titulo: "Memoria Web El Conce",
