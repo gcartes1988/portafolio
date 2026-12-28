@@ -271,7 +271,7 @@ PROYECTOS.forEach((serie, i) => {
   escribir("proyectos/index.html", pagina({
     ruta, actual: ruta,
     title: "Proyectos — Gustavo Cartes, diseñador gráfico integral",
-    description: "Portafolio de Gustavo Cartes: libros institucionales, memorias anuales, PLADECO, sitios web, dashboards, automatización y video para instituciones y clubes de Chile.",
+    description: "Portafolio de Gustavo Cartes: libros institucionales, memorias anuales, PLADECO, sitios web, dashboards, automatización y video para instituciones de Chile.",
     cuerpo,
     ld: [{ "@type": "CollectionPage", name: "Proyectos", url: BASE + ruta, about: PERSONA, hasPart: PROYECTOS.map((p) => ({ "@id": `${BASE}/proyectos/${p.slug}/#obra` })) }, ldMigas(items)],
   }));

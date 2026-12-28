@@ -99,34 +99,13 @@ const PROYECTOS = [
     tecnologias: "WordPress · Tema a medida (PHP) · Design tokens · Accesibilidad · Analítica con consentimiento",
   },
   {
-    titulo: "Kit Redes El Conce 2026",
-    categoria: "Digital",
-    tipo: "Kit gráfico + manual web",
-    cliente: "Deportes Concepción",
-    formato: "Plantillas Canva + sitio web",
-    anio: 2026,
-    destacado: false,
-    imagen: "img/kit-2026/portada.jpg",
-    galeria: ["img/kit-2026/01.jpg", "img/kit-2026/02.jpg"],
-    enlace: "https://elconce.cl/kit2026/",
-    color: "#140A22",
-    descripcion:
-      "Kit gráfico para redes sociales de la temporada 2026, el año de los 60 años del club y su regreso a Primera División. Incluye un sistema de plantillas en Canva para el día de partido (Próximo partido, Hoy juega el Conce, Comenzó el partido, Medio tiempo, Fin del partido, Jugador destacado) y un manual estratégico web de 14 capítulos: relato, tono de voz, fotografía, paleta (lila, blanco y un dorado reservado para los hitos), tipografía, motion, protocolo de crisis y checklist de publicación. Está pensado para que cualquier persona del club publique con coherencia, aunque no sea diseñadora.",
-    problema:
-      "El club volvió a Primera División en su aniversario 60 y publica a diario con un equipo sin formación en diseño.",
-    solucion:
-      "Un sistema en Canva organizado en cuatro capas editoriales (Informativa, Épica, Identidad e Institucional), cada una con su tono, criterio fotográfico y plantilla maestra, más reglas de color y tipografía, texturas, catálogo de piezas y protocolos de publicación y de crisis.",
-    rol: "Freelance. Diseño del sistema completo y redacción del manual de uso.",
-    tecnologias: "Canva · Sistemas de diseño · Identidad visual · Motion para reels y stories · HTML/CSS",
-  },
-  {
     titulo: "Reels informativos MINVU Biobío",
     categoria: "Video",
     tipo: "Serie · 6 reels",
     cliente: "Seremi MINVU Biobío",
     formato: "Video vertical 9:16",
     anio: 2026,
-    destacado: false,
+    destacado: true,
     rol: "Proyecto institucional, desde el área de comunicaciones de la Seremi. Guion, edición, gráfica y animación.",
     ediciones: [
       {
@@ -210,27 +189,6 @@ const PROYECTOS = [
     ],
   },
   {
-    titulo: "Control financiero",
-    categoria: "Dashboards",
-    tipo: "Plataforma web + n8n",
-    cliente: "Deportes Concepción",
-    formato: "App web con roles",
-    anio: 2025,
-    destacado: true,
-    imagen: "img/finanzas/portada.jpg",
-    galeria: ["img/finanzas/01.jpg", "img/finanzas/02.jpg", "img/finanzas/03.jpg", "img/finanzas/04.jpg"],
-    color: "#140A22",
-    descripcion:
-      "Plataforma de control financiero y conciliación bancaria para el club: de las planillas sueltas a una vista única del presupuesto.",
-    problema:
-      "El club conciliaba movimientos bancarios y rendiciones de gastos a mano, en planillas separadas. Clasificar cada movimiento tomaba tiempo y no había una vista clara del presupuesto.",
-    solucion:
-      "Una plataforma web con acceso por roles. Carga las cartolas del banco, detecta duplicados y categoriza cada movimiento con reglas. El dashboard resume resultado, liquidez y las tareas de la semana; la conciliación cruza cada giro con las facturas de Nubox y sugiere coincidencias; la caja proyectada anticipa semana a semana cuándo el saldo quedaría en rojo. Además compara el gasto con el presupuesto anual, recibe rendiciones desde el celular y ofrece un asistente con IA para consultar los datos.",
-    rol: "Freelance. Diseño, desarrollo y mantención completos, desde la base de datos hasta la interfaz y las automatizaciones.",
-    tecnologias: "PHP · MySQL · JavaScript · n8n · Integración Nubox · Google Sheets y Drive · API de IA",
-    nota: "Herramienta interna: capturas reales de la app con cifras, nombres y RUT cambiados.",
-  },
-  {
     titulo: "Panel de redes sociales",
     categoria: "Dashboards",
     tipo: "Dashboard + reportes automáticos",
@@ -250,23 +208,6 @@ const PROYECTOS = [
     rol: "Proyecto institucional. Diseño y desarrollo completos, desde la integración de datos hasta los reportes.",
     tecnologias: "Meta Graph API · PHP · MySQL · n8n · Gemini",
     nota: "Herramienta interna: capturas reales del panel con las cuentas renombradas.",
-  },
-  {
-    titulo: "Memoria Web El Conce",
-    categoria: "Digital",
-    tipo: "Sitio web",
-    cliente: "Deportes Concepción",
-    formato: "Web responsive",
-    anio: 2025,
-    destacado: false,
-    imagen: "img/memoria-web-2025/portada.jpg",
-    galeria: [],
-    enlace: "https://elconce.cl/memoria2025/",
-    color: "#1A0B33",
-    descripcion:
-      "Versión web de la Memoria Anual 2025 de Deportes Concepción: la temporada del ascenso a Primera División contada en un sitio con cifras destacadas, logros, planteles, área comercial, institucionalidad y estados financieros, más la memoria en PDF hojeable.",
-    rol: "Freelance. Diagramación del PDF y desarrollo de la versión web.",
-    tecnologias: "Diagramación editorial · HTML · CSS · JavaScript",
   },
   {
     titulo: "MINVU 60 Años",
@@ -300,54 +241,6 @@ const PROYECTOS = [
       "Photobook del festival Oi! más grande de España: tres días —pre party, viernes y sábado— y bandas de Inglaterra, Alemania, Japón, Australia, Estados Unidos, Suecia, Canadá y España. Un lenguaje de collage con fotos superpuestas, etiquetas de papel rasgado para cada banda, blanco y negro de alto contraste y color reservado para los momentos clave.",
     rol: "Proyecto internacional a distancia. Diseño y diagramación del libro.",
     tecnologias: "InDesign · Photoshop · Tratamiento fotográfico · Preprensa",
-  },
-  {
-    titulo: "Memorias anuales Deportes Concepción",
-    categoria: "Editorial",
-    tipo: "Serie · 3 memorias",
-    cliente: "Deportes Concepción",
-    formato: "282 págs. en total",
-    anio: "2023–2025",
-    destacado: false,
-    rol: "Freelance. Diseño y diagramación, tres temporadas seguidas.",
-    ediciones: [
-      {
-        titulo: "Memoria DCC 2025",
-        etiqueta: "2025",
-        tipo: "Memoria anual",
-        formato: "130 págs.",
-        anio: 2025,
-        imagen: "img/dcc-2025/portada.jpg",
-        galeria: g("dcc-2025", 4),
-        color: "#24123F",
-        descripcion:
-          "Memoria anual de la temporada del ascenso. Sistema editorial con titulares condensados, fichas de plantel, fotografía deportiva a sangre y una sección financiera integrada a la misma identidad lila del club.",
-      },
-      {
-        titulo: "Memoria DCC 2024",
-        etiqueta: "2024",
-        tipo: "Memoria anual",
-        formato: "105 págs.",
-        anio: 2024,
-        imagen: "img/dcc-2024/portada.jpg",
-        galeria: g("dcc-2024", 4),
-        color: "#4A2A86",
-        descripcion:
-          "Memoria del año del título de Segunda División y el ascenso a Primera B. Infografías de redes sociales y diversidad, páginas de figura del plantel y una portada fotográfica de alto impacto.",
-      },
-      {
-        titulo: "Memoria DCC 2023",
-        etiqueta: "2023",
-        tipo: "Memoria anual",
-        formato: "47 págs. · horizontal",
-        anio: 2023,
-        imagen: "img/dcc-2023/portada.jpg",
-        galeria: g("dcc-2023", 4),
-        color: "#C8B9E6",
-        descripcion:
-          "Memoria anual en formato apaisado: historia del club, plantel por línea, organigrama y gestión comercial, con duotonos lila sobre la fotografía de archivo.",
-      },
-    ],
   },
   {
     titulo: "Planes de Desarrollo Comunal",

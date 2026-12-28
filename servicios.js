@@ -34,7 +34,6 @@ const SERVICIOS = [
         h2: "Memorias institucionales y anuales",
         p: [
           "Una memoria es el documento que una organización muestra a sus socios, autoridades y patrocinadores. La diseño como una revista: un sistema editorial con titulares, fichas, fotografía e indicadores, donde los estados financieros hablan el mismo lenguaje visual que el resto.",
-          "Para Deportes Concepción diseñé tres memorias seguidas —2023, 2024 y 2025, <b>282 páginas en total</b>— y la de 2025 tiene además su versión web.",
         ],
       },
       {
@@ -44,7 +43,7 @@ const SERVICIOS = [
         ],
       },
     ],
-    proyectos: ["MINVU 60 Años", "Memorias anuales Deportes Concepción", "Planes de Desarrollo Comunal", "PACCC Nacimiento", "Aurora de Chile", "Chaos in the Sun 2025", "Kit Redes El Conce 2026"],
+    proyectos: ["MINVU 60 Años", "Planes de Desarrollo Comunal", "PACCC Nacimiento", "Aurora de Chile", "Chaos in the Sun 2025"],
   },
   {
     slug: "desarrollo-web",
@@ -71,7 +70,7 @@ const SERVICIOS = [
         ],
       },
     ],
-    proyectos: ["Sitio web Seremi MINVU Biobío", "Red de Parques Urbanos Biobío", "Memoria Web El Conce", "Kit Redes El Conce 2026", "Control financiero"],
+    proyectos: ["Sitio web Seremi MINVU Biobío", "Red de Parques Urbanos Biobío"],
   },
   {
     slug: "dashboards-automatizacion",
@@ -97,7 +96,7 @@ const SERVICIOS = [
         ],
       },
     ],
-    proyectos: ["Control financiero", "Panel de redes sociales", "Red de Parques Urbanos Biobío"],
+    proyectos: ["Panel de redes sociales", "Red de Parques Urbanos Biobío"],
   },
   {
     slug: "fotografia-video",

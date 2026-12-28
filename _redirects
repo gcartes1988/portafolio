@@ -1,3 +1,8 @@
 # La página de servicio de IA se integró al inicio (secciones «Cómo trabajo» e «IA en el proceso»)
 /servicios/ia-aplicada-al-diseno/*  /#como-trabajo  301
 /servicios/ia-aplicada-al-diseno    /#como-trabajo  301
+# Proyectos retirados a pedido del cliente
+/proyectos/control-financiero/*                    /proyectos/  301
+/proyectos/kit-redes-el-conce-2026/*               /proyectos/  301
+/proyectos/memoria-web-el-conce/*                  /proyectos/  301
+/proyectos/memorias-anuales-deportes-concepcion/*  /proyectos/  301

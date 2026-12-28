@@ -311,7 +311,7 @@ function cerrar({ historial = true } = {}) {
   if (volverFoco) volverFoco.focus({ preventScroll: true });
   reelPlay();
 }
-// Enlaces: #p/proyecto, #p/serie/edicion y los antiguos #p/memoria-dcc-2024 (llevan a su serie)
+// Enlaces: #p/proyecto, #p/serie/edicion y enlaces antiguos a una edición (llevan a su serie)
 function buscar(ruta) {
   const [a, b] = ruta.split("/");
   for (let i = 0; i < PROYECTOS.length; i++) {
