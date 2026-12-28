@@ -711,3 +711,24 @@ h2.label { font-weight: 400; }
 .reel-video { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2.5rem) 1rem 1rem; border-radius: var(--radio); display: grid; justify-items: center; gap: .75rem; }
 .reel-video video { display: block; height: min(70vh, 640px); width: auto; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
 .reel-video figcaption { color: rgba(255,255,255,.7); font-size: .7rem; }
+
+/* Casos: decisiones, flujo y demo en uso */
+.caso-sec { margin: 3rem 0; }
+.decisiones { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; border-top: 2px solid var(--ink); counter-reset: dec; }
+.decisiones li { padding: 1.25rem 0; border-bottom: 1px solid var(--line); counter-increment: dec; }
+.decisiones h3 { font-size: 1.125rem; line-height: 1.3; font-weight: 700; margin-bottom: .5rem; }
+.decisiones h3::before { content: counter(dec, decimal-leading-zero) " "; color: var(--muted); font-weight: 400; }
+.decisiones p { line-height: 1.5; color: var(--muted); }
+.decisiones p b { display: block; color: var(--ink); font-weight: 400; font-size: .75rem; margin-bottom: .25rem; }
+.flujo { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.75rem; }
+.flujo li { position: relative; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; line-height: 1.4; }
+.flujo li:not(:last-child)::after { content: "→"; position: absolute; right: -1.4rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.1rem; }
+.flujo-quien { display: block; font-size: .75rem; color: var(--muted); margin-bottom: .5rem; }
+.demo { margin: 0; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: var(--radio); background: #000; border: 1px solid var(--line); }
+.demo figcaption { margin-top: .75rem; }
+@media (max-width: 760px) {
+  .decisiones { grid-template-columns: 1fr; }
+  .flujo { grid-template-columns: 1fr; gap: 1.5rem; }
+  .flujo li:not(:last-child)::after { content: "↓"; right: auto; left: 1rem; top: auto; bottom: -1.45rem; transform: none; }
+}

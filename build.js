@@ -156,6 +156,18 @@ function enlaces(p) {
 function datos(p) {
   return `<dl class="sheet-data mono">${[["Cliente", p.cliente], ["Pieza", p.tipo], ["Formato", p.formato], ["Año", p.anio]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v || "—")}</dd></div>`).join("")}</dl>`;
 }
+function decisiones(p) {
+  if (!p.decisiones?.length) return "";
+  return `<section class="caso-sec" aria-labelledby="dec-t"><h2 class="page-h2" id="dec-t">Decisiones clave</h2><ol class="decisiones">${p.decisiones.map((d) => `<li><h3>${esc(d.decision)}</h3><p><b class="mono">Por qué</b>${esc(d.porque)}</p></li>`).join("")}</ol></section>`;
+}
+function flujo(p) {
+  if (!p.flujo?.pasos?.length) return "";
+  return `<section class="caso-sec" aria-labelledby="flu-t"><h2 class="page-h2" id="flu-t">${esc(p.flujo.titulo || "Flujo")}</h2><ol class="flujo">${p.flujo.pasos.map((x) => `<li><span class="flujo-quien mono">${esc(x.quien)}</span>${esc(x.paso)}</li>`).join("")}</ol></section>`;
+}
+function demo(p) {
+  if (!p.demo) return "";
+  return `<section class="caso-sec" aria-labelledby="demo-t"><h2 class="page-h2" id="demo-t">En uso</h2><figure class="demo"><video src="/${p.demo.src}" poster="/${p.demo.src.replace(/\.mp4$/, "-poster.webp")}" width="960" height="600" autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.demo.alt)}"></video><figcaption class="mono">${esc(p.demo.pie)}</figcaption></figure></section>`;
+}
 function video(p) {
   return `<figure class="reel-video" style="background:${p.color}"><video src="/${p.video}" poster="/${p.video.replace(/\.mp4$/, "-poster.webp")}" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Fragmento animado de ${p.titulo}"></video><figcaption class="mono">Fragmento · sin sonido</figcaption></figure>`;
 }
@@ -186,6 +198,9 @@ PROYECTOS.forEach((serie, i) => {
       <div class="sheet-cover">${img(serie, { sizes: "(max-width: 960px) 100vw, 960px", eager: true })}</div>
       <p class="sheet-desc">${esc(serie.descripcion)}</p>
       ${bloqueCaso(serie)}
+      ${decisiones(serie)}
+      ${flujo(serie)}
+      ${demo(serie)}
       ${enlaces(serie)}
       ${galeria(serie)}`;
   } else {

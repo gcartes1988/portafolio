@@ -44,6 +44,38 @@ const PROYECTOS = [
       "Un ecosistema donde cada canal tiene un rol: el sitio con estado en vivo, agenda con inscripción y preguntas frecuentes; @parquesurbanosbiobio como voz de la red, creciendo con publicaciones colaborativas; EcoGuía para la atención inmediata; y un panel donde el coordinador abre o cierra un parque y la historia de Instagram se publica sola. Incluye marca, paleta, fauna nativa ilustrada, plantillas, línea editorial, plan de lanzamiento de seis semanas y metas medibles.",
     rol: "Proyecto institucional, desde el área digital de la Seremi. Diagnóstico, estrategia, identidad visual, piezas para redes, sitio web, EcoGuía y automatización.",
     tecnologias: "Análisis de datos · Identidad visual · Ilustración · Desarrollo web · IA (EcoGuía) · Automatización",
+    decisiones: [
+      {
+        decision: "Una voz común para la red, sin apagar las cuentas de cada parque.",
+        porque: "Cada parque atendía sus mensajes por separado y muchos quedaban sin respuesta. @parquesurbanosbiobio concentra la comunicación de la red y suma a las cuentas de cada parque con publicaciones colaborativas.",
+      },
+      {
+        decision: "El sitio web como fuente oficial.",
+        porque: "Horarios, estado, agenda y preguntas frecuentes se actualizan en un solo lugar. Las redes y EcoGuía remiten ahí en vez de repetir información que puede quedar desactualizada.",
+      },
+      {
+        decision: "Un asistente con IA para la primera respuesta.",
+        porque: "Las esperas típicas eran de 8 a 13 horas y casi un tercio de las preguntas llegaba fuera del horario de oficina. EcoGuía responde al instante, a cualquier hora, con la información del sitio.",
+      },
+      {
+        decision: "Abrir o cerrar un parque con un solo gesto.",
+        porque: "Un cierre por mantención o por un imprevisto tiene que avisarse de inmediato. Si depende de diseñar y subir una pieza a mano, el aviso llega tarde.",
+      },
+    ],
+    flujo: {
+      titulo: "Flujo: un parque cambia de estado",
+      pasos: [
+        { quien: "Coordinador", paso: "Abre o cierra el parque desde el panel." },
+        { quien: "Sitio web", paso: "Actualiza el estado en vivo en la portada y en la ficha del parque." },
+        { quien: "Instagram", paso: "Se publica sola la historia con el aviso." },
+        { quien: "EcoGuía", paso: "Responde con el estado del día a quien pregunte." },
+      ],
+    },
+    demo: {
+      src: "img/parques-biobio/demo.mp4",
+      alt: "Recorrido por el sitio de la Red de Parques: estado en vivo de cada parque y consulta a EcoGuía sobre el horario de Cerro Caracol.",
+      pie: "Interacción real en parques.minvubiobio.cl · sin sonido",
+    },
   },
   {
     titulo: "Sitio web Seremi MINVU Biobío",
